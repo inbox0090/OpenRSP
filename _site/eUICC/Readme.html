@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eUICC - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>eUICC</h1>
+<p>The RSP architecture is based on existing SIM functionality and smartcard security concepts (as defined by ETSI and GlobalPlatform). These allow the eUICC to operate akin to a standard SIM whilst affording RSP management from the off-card entity: the remote provisioning server.
+The eUICC security domain architecture comprises the following elements </p>
+<ul>
+<li>The eUICC Controlling Security Domain <em>(ECASD)</em> represents the off card entity <code>Certificate Issuer (CI)</code></li>
+<li>The Issuer Security Domain - Root <em>(ISD-R)</em> represents the off-card entity <code>SM-SR</code></li>
+<li>The Issuer Security Domain - Profile <em>(ISD-P)</em> hosts a profile, representing the off-card entity <code>SM-DP</code></li>
+</ul>
+<p><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2023/12/SGP.21-V3.1.pdf">Schematic Representation of the eUICC</a><br><img width="608" alt="Screenshot 2024-10-03 at 10 27 14 PM" src="https://github.com/user-attachments/assets/a7aede0b-8945-4bc1-945c-66c0d3139730"></p>
+<p>The eUICC (embedded Universal Integrated Circuit Card) is the core component of RSP protocol. The eUICC enables remote management and switching of mobile network operator profiles on devices without needing a physical SIM swap. It allows multiple profiles to be downloaded, activated, and managed over the air, providing flexibility for IoT devices, smartphones, and wearables. This simplifies connectivity across different networks, supports multi-operator use cases, and enhances efficiency for operators and users alike.
+The eUICC architecture has similarities to GSMA Remote SIM Provisioning of Embedded UICC Technical specification. Profiles are provisioned in <code>SGP.21</code> compliant RSP systems based on the security framework defined in the GlobalPlatform Card Specification.
+There are certain requirements for eUICC module laid out by GSMA describing behavior and supported functionality to the eUICC implementation be viable for RSP solution. These requirements are listed <a href="https://github.com/Blockchain-Powered-eSIM/OpenRSP/tree/main/eUICC/Requirements">here</a>.
+There are many sub-components of the eUICC module along with an Operating System which manages the interactions of eUICC to the device and RSP server components.</p>
+<h2>ECASD</h2>
+<p>The Embedded UICC Controlling Authority Security Domain (ECASD) is responsible for the secure storage of credentials needed to support the required security domains on the eUICC.<br>The ECASD is installed by the EUM (eUICC Manufacturer) in personalisation stage of manufacturing process. The ECASD contains a unique eUICC-ID (EID) including embedded codes for country, issuer and unit identification. The EUM also installs a certificate for authentication, a public key for verifying certificate signatures and a private key for elliptic curve cryptography.</p>
+<p>There SHALL only be one ECASD on an eUICC. The ECASD SHALL be installed and personalised by the EUM during the eUICC manufacturing as described in GlobalPlatform Card Specification.
+The ECASD SHALL contain the following:</p>
+<ul>
+<li>eUICC private keys for creating signatures.</li>
+<li>Associated Certificates for eUICC Authentication.</li>
+<li>The Certificate Issuers’ (CI) root public keys for verifying SM-DP+ and SM-DS Certificates.</li>
+<li>eUICC Manufacturers’ (EUMs) keyset for key/Certificate renewal.
+Additionally, the ECASD SHALL provide security functions used during key establishment and eUICC Authentication.</li>
+</ul>
+<h2>ISD-R</h2>
+<p>The ISD-R is also installed by EUM, it is associated with the ECASD and it is the only component with visibility and access to ISD-P. Upon very strict conditions and instructions, the ISD-R creates, enables, disables and deletes ISD-P’s and also provides functions for secure channel setup between SM-DP and ISD-P. ISD-R also manages the fallback profile (if there is any).<br>The ISD-R is responsible for the creation of new ISD-Ps and the lifecycle management of all ISD-Ps.</p>
+<h2>ISD-P</h2>
+<p>The Issuer Security Domain - Profile or ISD-P is a secure containerised domain for hosting a Profile. The ISD-P is created by ISD-R using Profile Package Interpreter (part of eUICC OS) for decoding of the received Bound Profile Package. ISD-P represents the on-card equivalent of SM-DP+.</p>
+<h2>MNO-SD</h2>
+<p>The MNO-SD is the on-card representative of the Operator which issued the Profile. The primary component of a “Profile” is the MNO-SD, representing the network operator with their Over-The-Air (OTA) Keys and provides a secure OTA channel. Other components include configurations to support use of Network Access Applications (NAA), supplementary security domain (SSD), policy rules (POL1) and connectivity parameters.</p>
+<p><img src="https://github.com/Blockchain-Powered-eSIM/OpenRSP/blob/main/assets/images/ISD-P_profileStructure.png" alt="Please contact repo maintainers to update images" title="Profile Structure Overview"></p>
+<h2>Profile Policy Enabler</h2>
+<p>The eUICC Operating System (OS) service which offers Profile Policy Rules validation and enforcement.</p>
+<h2>Telecom Framework</h2>
+<p>The telecom framework is an eUICC operating system service that provides standardised network authentication algorithms to the NAAs hosted in the ISD-Ps. Furthermore, it offers the capability to configure the algorithms with the necessary parameters.</p>
+<h2>Profile Package Interpreter</h2>
+<p>The Profile Package interpreter is an eUICC operating system service that translates the Profile Package data into an installed Profile using the specific internal format of the target eUICC.</p>
+<h2>LPA Services</h2>
+<p>The LPA services provide necessary access to the services and data required by the LPA functions for the following:</p>
+<ol>
+<li>The Root SM-DS address.</li>
+<li>The optionally stored default SM-DP+ address(es).</li>
+<li>Facilitates the reception of the Bound Profile Package in transfer from the LPA.</li>
+<li>Provides information regarding the installed Profiles and their Profile Metadata.</li>
+<li>Provides Local Profile Management</li>
+<li>Supports Remote Profile Management operations</li>
+<li>Provides functions for the LPA to authenticate and interact with the SM-DS.</li>
+<li>Ensures access to the EID is restricted to only the LPA.</li>
+</ol>
+<h2>Interfaces</h2>
+<p>There are several interface defined by the RSP specification which covers interactions between different system components of RSP. In this section only interfaces which involve eUICC and the device LPA are defined.
+General Interface Requirements are listed <a href="https://github.com/Blockchain-Powered-eSIM/OpenRSP/blob/main/Interfaces/Requirements.md">here</a>.</p>
+<h2>eUICC OS Update</h2>
+<p>If the eUICC supports mechanisms to allow for OS updates then the Device need to be notified of certain information such that OS update can be properly scheduled with appropriate measures to handle eUICC services.</p>
+<p>To facilitate the eUICC OS update with End User interaction management the following information is required</p>
+<ul>
+<li>The Device should know<ul>
+<li>If there is an eUICC update available</li>
+<li>Which supplier is providing the eUICC update</li>
+</ul>
+</li>
+<li>Before the update is applied, the Device needs to know if the update will impact eUICC services and if there would be eUICC reboot sequences needed.</li>
+<li>There should be a confirmation along with a status which indicates to the Device if the eUICC update finished and was it successful or not.</li>
+</ul>
+<p>All of this information is provided to the eUICC OS Manager over the <strong>ESoem</strong> interface.</p>
+<p>Requirements for eUICC OS updates can be referenced <a href="./Requirements/eUICC_OSUpdate.html">here</a>.</p>
+<h2>Compliance</h2>
+<p>Compliance with GSMA standards for eUICC manufacturing and operations is strictly required as per current implementation of RSP specifications. The compliance procedure for M2M and Consumer RSP solutions are different.</p>
+<blockquote>
+<p>OpenRSP&#39;s primary focus is the consumer RSP solution.</p>
+</blockquote>
+<h3>M2M eUICC Compliance</h3>
+<p><a href="https://www.gsma.com/iot/embedded-sim/compliance/">Compliance</a> with GSMA M2M specification requires verification of</p>
+<ul>
+<li>eUICC Security, referencing a Common Criteria Protection Profile to the assurance level of EAL4+ <a href="https://www.commoncriteriaportal.org/https://www.gsma.com/newsroom/wp-content/uploads/SGP_05_v1_1.pdf">Reference</a>.</li>
+<li>Production environment and Process security, via the GSMA’s SAS. SAS-UP (for eUICC personalisation) or SAS-SM (for subscription management platforms). <a href="https://www.gsma.com/sas">Reference</a>.</li>
+<li>Functional Compliance based on <a href="https://www.gsma.com/iot/wp-content/uploads/2014/10/SGP-11-Remote-Provisioning-Architecture-for-Embedded-UICC-Test-Specification.pdf">GSMA test specification</a></li>
+</ul>
+<h3>Consumer RSP Solution</h3>
+<p><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/compliance/">Compliance</a> with consumer solution requires verification of</p>
+<ul>
+<li>eUICC security using the same mechanisms as M2M specification. Initial focus is on a <a href="https://www.commoncriteriaportal.org/files/ppfiles/pp0084a_pdf.pdf">silicon-level protection file</a>. GSMA has also publishes eUICC security measures principles and methodology in documents <code>SGP.06</code> and <code>.07</code>.</li>
+<li>Production environment and process security is through SAS-UP or SAS-SM according to the consumer solution entity type.</li>
+<li>Functional compliance for all consumer entities is maintained via functional test and certification programs based o GSMA specification <code>SGP.23</code>. These programmes have been established, in partnership with GSMA, by GlobalPlatform (for eUICC), Global Certification Forum and PTCRB (for Consumer solution devices).</li>
+</ul>
+<p>The GSMA PRD <code>SGP.24</code> details the compliance requirements, and expected means to demonstrate compliance, for product designed to the eSIM specifications, <code>SGP.22</code> and <code>SGP.21</code>. <code>SGP.24</code> also provides declaration templates to be completed and submitted to GSMA once an eSIM product has proven its compliance by test and/or certification</p>
+<p>The compliance requirements focus on security assurance, functionality and interoperability. The result of a successful <code>SGP.24</code> declaration of compliance is a recognised achievement plus eligibility to use an eSIM Digital Certificate (PKI). This is used for authentication between eUICCs and eSIM Subscription Management servers (SM-DP+ and SM-DS).</p>
+<h4>Security Assurance by design</h4>
+<p>The eUICC IC/hardware platform requirement is <a href="https://www.commoncriteriaportal.org/">Common Criteria</a> certification to the Security IC Platform Protection Profile with Augmentation Package Certification (<code>PP-0084</code> or <code>PP-0117</code>). Certification to <code>PP-0035</code> is also acceptable.</p>
+<p>All GSMA eSIM compatible eUICCs that follow the industry GSMA eSIM Specifications (as defined in <code>SGP.21</code> and <code>SGP.22</code>), have to prove robustness by complying with <code>SGP.25</code>. The permitted methodologies architecture</p>
+<ul>
+<li>Common Criteria <code>PP-0100</code> Certification report reference.</li>
+<li>GSMA eSA Certification reference (eUICC Security Accreditation Scheme)</li>
+</ul>
+<h4>Security Assurance in production and SM service location</h4>
+<p>GSMA SAS is required for security accreditation for eSIM entities handling sensitive assets such as MNO profile, digital certificates etc. For eUICCs SAS-UP audits are applicable and for SM-DP+ (and SM-DS) the equivalent is SAS-SM audit.</p>
+
+  </div>
+</body>
+</html>

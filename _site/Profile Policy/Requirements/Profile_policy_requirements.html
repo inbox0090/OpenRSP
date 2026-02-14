@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenRSP Documentation - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h2>Profile Policy Management Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement Number</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>POL1</td>
+<td>A Profile Policy Rule SHALL only be configured within a Profile.</td>
+</tr>
+<tr>
+<td>POL2</td>
+<td>Each Profile MAY have Profile Policy Rules associated to itself.</td>
+</tr>
+<tr>
+<td>POL3</td>
+<td>A Profile Policy Rule SHALL only apply to the Profile that contains it.</td>
+</tr>
+<tr>
+<td>POL4</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>POL5</td>
+<td>Profile Policy Enforcement SHALL be able to resolve any Profile Policy Rule conflict.</td>
+</tr>
+<tr>
+<td>POL6</td>
+<td>The updating of a Profile’s Policy Rules SHALL be restricted to the Profile Owner.</td>
+</tr>
+<tr>
+<td>POL7</td>
+<td>The mechanism used for the update of a Profile Policy Rule SHALL be atomic.</td>
+</tr>
+<tr>
+<td>POL8</td>
+<td>The set of Profile Policy Rules SHALL be extensible for future releases.</td>
+</tr>
+<tr>
+<td>POL9</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>POL10</td>
+<td>A Profile Policy Rule SHALL be enforced whenever a Profile state change is attempted.</td>
+</tr>
+<tr>
+<td>POL11</td>
+<td>Downloading and installing a Profile in a non-MEP-capable eUICC with theProfile Policy Rule ‘Disabling of this Profile is not allowed’ (POL RULE1) SHALL only be possible if no other Operational Profile is currently installed.</td>
+</tr>
+<tr>
+<td>POL11a</td>
+<td>Downloading and installing a Profile with the POL RULE1 in an MEP-capable eUICC SHALL NOT be allowed.</td>
+</tr>
+<tr>
+<td>POL12</td>
+<td>The LPA and the eUICC SHALL prevent the downloading and installation of a Profile containing Profile Policy Rules that conflict with the Profile Policy Rules of the already installed Profiles.</td>
+</tr>
+<tr>
+<td>POL13</td>
+<td>A Profile Owner SHALL be able to unset the Profile Policy Rules of its Profile using the ES6 interface.</td>
+</tr>
+<tr>
+<td>POL13a</td>
+<td>If RPM is supported by the Managing SM-DP+, the LPA and the eUICC: a Profile Owner SHALL be able to unset the Profile Policy Rules of its Profile via a Managing SM-DP+ using the ES9+ interface.<br><strong>NOTE</strong>: The setting of Profile Policy Rules on the ES9+ interface is a potential feature for a future release.</td>
+</tr>
+<tr>
+<td>POL14</td>
+<td>Before a Profile is installed with Profile Policy Rules, the End User SHALL be able to be notified if needed about the Profile Policy Rules and if notified, the installation SHALL thereafter be conditional on End User Strong Confirmation.</td>
+</tr>
+<tr>
+<td>POL15</td>
+<td>The request for End User consent for the installation of Profile Policy Rules and Profile download MAY be combined into a single prompt therefore requiring a single confirmation by the End User.</td>
+</tr>
+<tr>
+<td>POL15a</td>
+<td>Where End User consent is required for the download of the Profile which includes Policy Rules, the Mobile Service Provider SHALL be able to provide a message for the End User that MAY be displayed by the Device.<br><strong>NOTE</strong>: Consideration should be made for the display of lengthy text on a Device with a limited display.</td>
+</tr>
+<tr>
+<td>POL16</td>
+<td>Profile Policy Rules SHALL be enforced by the Profile Policy Enabler in the eUICC.</td>
+</tr>
+<tr>
+<td>POL17</td>
+<td>The Profile Policy Enabler SHALL only support the Profile Policy Rules defined in this specification.</td>
+</tr>
+<tr>
+<td>POL18</td>
+<td>The Profile Policy Enabler SHALL be capable of supporting all the Profile Policy Rules as defined in this specification.</td>
+</tr>
+<tr>
+<td>POL19</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>POL20</td>
+<td>Allowing the installation of a Profile with Profile Policy Rules SHALL be subject to compliance with local regulatory requirements.</td>
+</tr>
+<tr>
+<td>POL21</td>
+<td>Profile Policy Rules MAY be configured for Profiles only if the Profile Owner can be identified in the Metadata.<br><strong>NOTE</strong>: POLPPE requirements depend on the identification of the Profile Owner.</td>
+</tr>
+</tbody></table>
+
+  </div>
+</body>
+</html>

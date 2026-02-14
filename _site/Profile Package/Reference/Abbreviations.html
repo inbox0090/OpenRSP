@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Package Technical Specification - Abbreviations - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>Profile Package Technical Specification - Abbreviations</h1>
+<table>
+<thead>
+<tr>
+<th>Abbreviation</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ADF</td>
+<td>Application Dedicated File</td>
+</tr>
+<tr>
+<td>AID</td>
+<td>Application Identifier</td>
+</tr>
+<tr>
+<td>APDU</td>
+<td>Application Protocol Data Unit</td>
+</tr>
+<tr>
+<td>ASN.1</td>
+<td>Abstract Syntax Notation One</td>
+</tr>
+<tr>
+<td>BER</td>
+<td>Basic Encoding Rule</td>
+</tr>
+<tr>
+<td>CASD</td>
+<td>Controlling Authority Security Domain</td>
+</tr>
+<tr>
+<td>CAT-TP</td>
+<td>Card Application Toolkit Transport Protocol</td>
+</tr>
+<tr>
+<td>CDMA</td>
+<td>Code Division Multiple Access</td>
+</tr>
+<tr>
+<td>CSIM</td>
+<td>cdma2000 Subscriber Identify Identity Module</td>
+</tr>
+<tr>
+<td>DAP</td>
+<td>Data Authentication Pattern</td>
+</tr>
+<tr>
+<td>DER</td>
+<td>Distinguished Encoding Rule</td>
+</tr>
+<tr>
+<td>DF</td>
+<td>Dedicated File</td>
+</tr>
+<tr>
+<td>DGI</td>
+<td>Data Grouping Identifier</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Domain Name System</td>
+</tr>
+<tr>
+<td>DO</td>
+<td>Data Object</td>
+</tr>
+<tr>
+<td>EAP</td>
+<td>Extensible Authentication Protocol</td>
+</tr>
+<tr>
+<td>ECIES</td>
+<td>Elliptic Curve Integrated Encryption Scheme</td>
+</tr>
+<tr>
+<td>EF</td>
+<td>Elementary File</td>
+</tr>
+<tr>
+<td>eUICC</td>
+<td>embedded UICC</td>
+</tr>
+<tr>
+<td>EUM</td>
+<td>eUICC Manufacturer</td>
+</tr>
+<tr>
+<td>FCP</td>
+<td>File Control Parameters</td>
+</tr>
+<tr>
+<td>GBA</td>
+<td>Generic Bootstrapping Architecture</td>
+</tr>
+<tr>
+<td>GCI</td>
+<td>Global Cable Identifier</td>
+</tr>
+<tr>
+<td>GLI</td>
+<td>Global Line Identifier</td>
+</tr>
+<tr>
+<td>HCI</td>
+<td>Host Controller Interface</td>
+</tr>
+<tr>
+<td>ICCID</td>
+<td>Integrated Circuit Card ID</td>
+</tr>
+<tr>
+<td>ID</td>
+<td>Identifier</td>
+</tr>
+<tr>
+<td>IMSI</td>
+<td>International Mobile Subscriber Identity</td>
+</tr>
+<tr>
+<td>ISIM</td>
+<td>IP Multimedia Services Identity Module</td>
+</tr>
+<tr>
+<td>LCSI</td>
+<td>Life Cycle Status Information</td>
+</tr>
+<tr>
+<td>M2M</td>
+<td>Machine to Machine</td>
+</tr>
+<tr>
+<td>MAC</td>
+<td>Message Authentication Code</td>
+</tr>
+<tr>
+<td>MAC-A</td>
+<td>MAC used for authentication and key agreement</td>
+</tr>
+<tr>
+<td>MBMS</td>
+<td>Multimedia Broadcast/Multicast Service</td>
+</tr>
+<tr>
+<td>MNO</td>
+<td>Mobile Network Operator</td>
+</tr>
+<tr>
+<td>MNO-SD</td>
+<td>Mobile Network Operator Security Domain (Root SD of a Profile)</td>
+</tr>
+<tr>
+<td>NAA</td>
+<td>Network Access Application</td>
+</tr>
+<tr>
+<td>NAC</td>
+<td>Network Access Control</td>
+</tr>
+<tr>
+<td>NAI</td>
+<td>Network Access Identifier</td>
+</tr>
+<tr>
+<td>NSI</td>
+<td>Network Specific Identifier</td>
+</tr>
+<tr>
+<td>NSWO</td>
+<td>Non-Seamless WLAN Offload</td>
+</tr>
+<tr>
+<td>OID</td>
+<td>Object Identifier</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Operating System (of the eUICC)</td>
+</tr>
+<tr>
+<td>OTA</td>
+<td>Over the Air</td>
+</tr>
+<tr>
+<td>PDU</td>
+<td>Protocol Data Unit</td>
+</tr>
+<tr>
+<td>PE</td>
+<td>Profile Element</td>
+</tr>
+<tr>
+<td>PIN</td>
+<td>Personal Identification Number</td>
+</tr>
+<tr>
+<td>PIX</td>
+<td>Proprietary application Identifier eXtension</td>
+</tr>
+<tr>
+<td>POL</td>
+<td>Policy Rules within the Profile</td>
+</tr>
+<tr>
+<td>PUK</td>
+<td>PIN Unblocking Key</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Remote Application Management</td>
+</tr>
+<tr>
+<td>RFM</td>
+<td>Remote File Management</td>
+</tr>
+<tr>
+<td>SAIP</td>
+<td>SIMalliance Interoperable Profile</td>
+</tr>
+<tr>
+<td>SCP</td>
+<td>Secure Channel Protocol</td>
+</tr>
+<tr>
+<td>SD</td>
+<td>Security Domain</td>
+</tr>
+<tr>
+<td>SDU</td>
+<td>Service Data Unit</td>
+</tr>
+<tr>
+<td>SNPN</td>
+<td>Standalone Non Public Network</td>
+</tr>
+<tr>
+<td>SP</td>
+<td>Service Provider</td>
+</tr>
+<tr>
+<td>SQN</td>
+<td>Sequence Number</td>
+</tr>
+<tr>
+<td>SSD</td>
+<td>Supplementary Security Domain</td>
+</tr>
+<tr>
+<td>SUCI</td>
+<td>Subscription Concealed Identifier</td>
+</tr>
+<tr>
+<td>SUPI</td>
+<td>Subscription Permanent Identifier</td>
+</tr>
+<tr>
+<td>SWP</td>
+<td>Single Wire Protocol</td>
+</tr>
+<tr>
+<td>TLV</td>
+<td>Tag Length Value</td>
+</tr>
+<tr>
+<td>URSP</td>
+<td>UE Route Selection Policy</td>
+</tr>
+<tr>
+<td>USIM</td>
+<td>Universal Subscriber Identity Module</td>
+</tr>
+</tbody></table>
+
+  </div>
+</body>
+</html>

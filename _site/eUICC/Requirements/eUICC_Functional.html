@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eUICC Requiremets - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>eUICC Requiremets</h1>
+<ol>
+<li>EUICC1 : The eUICC SHALL be a discrete or integrated tamper resistant component consisting of hardware and software, capable of securely hosting applications as well as confidential and cryptographic data.
+Note: Wherever a distinction is required, the former is referred to as Discrete eUICC, and the latter as Integrated eUICC.</li>
+<li>EUICC2 : A removable eUICC is packaged in a standardised ETSI Form Factor.</li>
+<li>EUICC3 : The Discrete eUICC SHALL be either removable or non-removable.</li>
+<li>EUICC4 : The behaviour of the eUICC with an Enabled Profile SHALL be equivalent to the UICC.</li>
+<li>EUICC5 : The eUICC SHALL be able to contain zero or more Profiles.</li>
+<li>EUICC6 : [Void]</li>
+<li>EUICC7 : The behaviour of a NAA USIM, ISIM or CSIM within a Profile on an eUICC SHALL be identical to a removable UICC NAAs USIM, ISIM or CSIM.
+Note: No changes to existing 3GPP/3GPP2 USIM, CSIM and ISIM specifications are expected.</li>
+<li>EUICC8 : The eUICC SHALL support Milenage and TUAK algorithm sets.</li>
+<li>EUICC9 : The EUM Keyset shall be issued by the EUM.</li>
+<li>EUICC10 : If any Profile Management operation does not complete successfully, the eUICC SHALL maintain the state it was in before it received the request.</li>
+<li>EUICC11 : The eUICC SHALL contain an ECASD security domain as well as an ISD-R security domain installed and personalised during manufacture.</li>
+<li>EUICC12 : It SHALL NOT be possible to delete or disable the ECASD after eUICC manufacture.</li>
+<li>EUICC13 : The ISD-R SHALL be responsible for the creation of new ISD-Ps and the lifecycle management of all ISD-Ps.</li>
+<li>EUICC14 : The ISD-R SHALL be installed and personalised by the EUM during eUICC manufacturing as described in GlobalPlatform Card Specification.</li>
+<li>EUICC15 : The eUICC SHALL support an eUICC Memory Reset.</li>
+<li>EUICC16 If the eUICC supports Test Profiles, the eUICC SHALL support eUICC Test Memory Reset.</li>
+<li>EUICC17 : The eUICC SHALL support the eUICC Profile Package Interoperable Format Specification as defined by Trusted Connectivity Alliance.</li>
+<li>EUICC18 : An ISD-R SHALL:
+• NOT be deleted or disabled;
+• NOT be able to perform any operations inside an ISD-P.</li>
+<li>EUICC19 : An eUICC MAY provide LPA functions.</li>
+<li>EUICC20 : An ISD-P SHALL be created by the ISD-R at the request of the SM-DP+.</li>
+<li>EUICC21 : Communication between the eUICC and the SM-DP+ SHALL be protected in authenticity, integrity and confidentiality.</li>
+<li>EUICC22 : The eUICC SHALL NOT export Profiles installed on the eUICC.</li>
+<li>EUICC23 : The eUICC SHALL enforce an isolation of Profiles and prevent Profiles from operating outside of their execution environment i.e. Profile SHALL run in a sandbox.</li>
+<li>EUICC24 : The integrity of the Bound Profile Package SHALL be ensured during its installation on the eUICC.</li>
+<li>EUICC25 : [Void]</li>
+<li>EUICC26 : Profile keys and algorithm parameters SHALL NOT be extractable from the eUICC.</li>
+<li>EUICC27 : All cryptographic functions SHALL be implemented in a robust tamperresistant way and be resistant to side-channel attacks.</li>
+<li>EUICC28 : [Void]</li>
+<li>EUICC29 : A downloaded Profile Package SHALL be installed on the eUICC in a disabled state.</li>
+<li>EUICC30 : The eUICC SHALL always report its eSVN in the first communication during the commencement of each session with the SM-DP+ or SM-DS.</li>
+<li>EUICC31 : The EUM SHALL install an eUICC Certificate in the eUICC to authenticate the eUICC.</li>
+<li>EUICC32 : The EUM SHALL install an EUM Certificate in the eUICC to verify the eUICC Certificate.</li>
+<li>EUICC33 : The eUICC SHALL have a means to authenticate itself to the SM-DS.</li>
+<li>EUICC34 : [Void]</li>
+<li>EUICC35 : Upon Profile deletion, the eUICC SHALL ensure a complete deletion of all data related to the Profile.</li>
+<li>EUICC36 : The eUICC SHALL only accept Profile Management operations sent from the LPA (in either the eUICC, or the Device), and from Managing SM-DP+s.</li>
+<li>EUICC37 : The eUICC SHALL reject any Profile Management operations that are in conflict with the Profile Policy Rules of the respective Profile.</li>
+<li>EUICC38 : If any Bound Profile Package download or installation does not complete successfully, the eUICC SHALL maintain the state it was in before it received the request.</li>
+<li>EUICC39 [Void]</li>
+<li>EUICC40 : The eUICC SHALL be able to store one or more default SM-DP+ address(es).</li>
+<li>EUICC41 : The eUICC SHALL be able to store one or more Root SM-DS addresses.
+EUICC41a : A removable eUICC SHALL have at least one Root SM-DS address configured.</li>
+<li>EUICC42 : The eUICC SHALL be able to send a delete Notification to the LPA to notify the Notification Receivers that the Profile has been deleted.</li>
+<li>EUICC43 : In EUICC42, if connectivity is not available to send the Notification of deletion to the Notification Receivers, each Notification SHALL be retained and sent as soon as connectivity becomes available again.</li>
+<li>EUICC44 : The delete Notification process SHALL also be executed for each deleted Profile in case of eUICC Memory reset.</li>
+<li>EUICC45 : The eUICC SHOULD support Java Card. If supported, the specifics of these functions and features SHALL be explicitly referenced within the technical specification (SGP.22).</li>
+<li>EUICC46 : The eUICC SHALL support USIM Toolkit functions and GlobalPlatform features. The specifics of these functions and features SHALL be explicitly referenced within the technical specification (SGP.22).</li>
+<li>EUICC47 :  An eUICC SHALL support at least two elliptic curves preloaded by the EUM during eUICC manufacturing.</li>
+<li>EUICC48 : Each Notification SHALL be uniquely identifiable and SHALL be signed by the eUICC.</li>
+<li>EUICC49 : Each Notification SHALL be protected against re-play attacks and signed by the eUICC.</li>
+<li>EUICC50 : [Void]</li>
+<li>EUICC51 : [Void]</li>
+<li>EUICC52 : The Profile SHALL be able to contain a list of zero or more Notification Receivers for each type of Notification.</li>
+<li>EUICC53 : [Void]</li>
+<li>EUICC54 : The EID SHALL NOT be modifiable. The EID SHALL NOT be affected by any of the procedures, including the change of eUICC Private keys.</li>
+<li>EUICC55 : An Integrated eUICC SHALL be certified according to SGP.08 or SGP.18 as described in SGP.24.</li>
+<li>EUICC56 : The Integrated eUICC SHALL be based on an Integrated TRE.</li>
+<li>EUICC57 : An Integrated eUICC SHALL be able to execute the test cases defined in SGP.23.
+EUICC57a : The Integrated eUICC SHALL allow the SM-DP+ to identify the type of the Integrated TRE including its component configuration (e.g. use of internal or Remote Memory, use of other optional components), its manufacturer, in addition to the RSP OS provider.
+EUICC57b : The Integrated TRE SHOULD have priority access to Remote Memory in cases of shared resource contention.
+EUICC57c : The Integrated eUICC Test Interface SHALL be compatible with commonly used interfaces for smartcard testing.</li>
+<li>EUICC58 : For the purpose of integration and/or end-to-end testing, a Field-Test eUICC MAY contain certificates that chain up to the GSMA CI.</li>
+<li>EUICC59 : The eUICC MAY provide a means by which the Profile Owner of an Enabled Profile can request the LPA to check for Events (Root SM-DS(s)) or pending RSP operations (Default SM DP+(s)).</li>
+<li>EUICC60 : The eUICC MAY provide a means by which the Profile Owner of an Enabled Profile can request the LPA to check for Events or pending RSP operations on the Polling Address configured in the Enabled Profile.</li>
+<li>EUICC61 : The eUICC SHALL support the ‘set/edit nickname’ function.</li>
+<li>EUICC62 : The eUICC SHALL support at least one eSIM CA for:<ul>
+<li>Profile binding</li>
+<li>mutual authentication between eUICC and SM-DP+</li>
+<li>mutual authentication between eUICC and SM-DS.</li>
+</ul>
+</li>
+<li>EUICC63 : An eUICC MAY support SM2, SM3 and SM4 cryptographic algorithms, for mutual authentication and data encryption between the SM-XX and eUICCs.
+Note: TLS is used between the LPA and the SM-XX and is not considered in this requirement.</li>
+<li>EUICC64 : A non-removable eUICC MAY support Multiple Enabled Profiles (MEP). 
+NOTE: Support of Multiple Enabled Profiles on a removable eUICC is FFS.</li>
+<li>EUICC65 : The eUICC MAY provide a means by which the LPA is able to determine the current estimated size of an installed Profile.</li>
+<li>EUICC66 : An eUICC SHOULD support Interoperable Applications.</li>
+<li>EUICC67 : An eUICC implementing EUICC66 SHALL support an application runtime environment facilitating interoperability, e.g. Java Card. The application runtime environment(s) SHALL be explicitly indicated to the SM-DP+.</li>
+<li>EUICC68 :  The Enabled/Disabled state of a Profile SHALL remain unchanged when the eUICC undergoes the following operations outside of an ‘Enable Profile’ or ‘Disable Profile’ procedure:<ul>
+<li>Powering down or powering up the eUICC</li>
+<li>Removing the eUICC from the Device</li>
+<li>Inserting the eUICC in the Device (whether the same Device or a different Device)</li>
+</ul>
+</li>
+</ol>
+
+  </div>
+</body>
+</html>
