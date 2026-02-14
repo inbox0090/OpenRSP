@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Issuer [SGP.22 - RSP Technical Specification v2.6](https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf) - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>Certificate Issuer <a href="https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/09/SGP.22-v2.6.pdf">SGP.22 - RSP Technical Specification v2.6</a></h1>
+<p>A Certificate Issuer issues certificates for Remote SIM Provisioning system entities and acts as a trusted root for the purpose of authentication of the entities of the system. The specification supports X.509 certificate format.  </p>
+<p>The following certificates SHALL be signed and issued by a GSMA CI:</p>
+<ul>
+<li>GSMA CI Certificate (CERT.CI.ECDSA)</li>
+<li>EUM Certificates (CERT.EUM.ECDSA)</li>
+<li>SM-DP+ Certificate (CERT.DPauth.ECDSA and CERT.DPpb.ECDSA)</li>
+<li>SM-DP+ TLS Certificate (CERT.DP.TLS)</li>
+<li>SM-DS Certificate (CERT.DSauth.ECDSA)</li>
+<li>SM-DS TLS Certificate (CERT.DS.TLS)</li>
+</ul>
+<p>The following certificate SHALL be signed and issued by the EUM:</p>
+<ul>
+<li>eUICC Certificate (CERT.EUICC.ECDSA)</li>
+</ul>
+<p>Even though each eUICC SHALL support at least two sets of elliptic curve parameters, which can be chosen from by an RSP server for its signatures and ECKA, an eUICC SHALL have at least one CERT.EUICC.ECDSA.</p>
+<img width="797" alt="Screenshot 2024-10-14 at 8 11 53 PM" src="https://github.com/user-attachments/assets/8bf34235-7ff1-4fde-aec0-3a2261e6e769">
+
+<p>The Algorithm Identifiers of all certificates of a certificate chain SHALL point to the same curve.</p>
+<ul>
+<li>The SM-DP+ has 2 ECDSA Certificates (CERT.DPauth.ECDSA and CERT.DPpb.ECDSA).</li>
+<li>The CERT.DPauth.ECDSA is used for authentication to the eUICC, and the CERT.DPpb.ECDSA is used for Profile binding.</li>
+<li>The certificates CERT.CI.ECDSA, CERT.EUICC.ECDSA, CERT.EUM.ECDSA, CERT.DPauth.ECDSA, CERT.DPpb.ECDSA, CERT.DP.TLS, CERT.DSauth.ECDSA, and CERT.DS.TLS exchanged over ES9+, ES10b, ES8+ and ES11 are described in the next sections.</li>
+</ul>
+<h1>X.509 certificates and Chain of Trust</h1>
+<h2>ASN.1</h2>
+<ul>
+<li><p>Standard Interface Description Language (IDL) for defining data structures that can be serialized and deserialized in a cross-platform way.</p>
+</li>
+<li><p>Used to define a large number of protocols. </p>
+</li>
+<li><p>Most extensive uses: telecommunications, cryptography, and biometrics.</p>
+</li>
+<li><p>X.509 certificate is one of the standards defined in the ASN.1 module under the X.500 directory services.</p>
+</li>
+</ul>
+<h2><a href="https://darutk.medium.com/illustrated-x-509-certificate-84aece2c5c2e">X.509 Certificates</a></h2>
+<p><img src="../assets/images/X509.png" alt=""></p>
+<ul>
+<li><p>Mostly used in TLS (Transport Layer Security)</p>
+</li>
+<li><p>Allows all parties to access the details of a user’s X.509 certificate. Even normal users on a web browser can do so by clicking the padlock next to a page’s URL in the address bar.</p>
+</li>
+<li><p>3 types of certificates: Root certificate, Intermediate certificate, and End-entity certificate.</p>
+</li>
+</ul>
+<p><img src="../assets/images/CertificateChain.png" alt=""></p>
+<p>Root certificate: </p>
+<ul>
+<li><p>Primary certificate of trust, used by CA to sign all certificates</p>
+</li>
+<li><p>Must be the final certificate in the trust store</p>
+</li>
+</ul>
+<p>Intermediate certificate:</p>
+<ul>
+<li><p>X.509 certificate that the root CA signs</p>
+</li>
+<li><p>Certificate used by certificate providers so they can issue certificates</p>
+</li>
+</ul>
+<p>End-entity certificate:</p>
+<ul>
+<li><p>X.509 certificates that assure the identity of a party, such as a website.</p>
+</li>
+<li><p>Also known as leaf certificates, as nothing further can be grown from them</p>
+</li>
+</ul>
+<h2><a href="https://www.researchgate.net/publication/323692746_A_Blockchain-Based_PKI_Management_Framework">Chain of Trust</a></h2>
+<p><img src="../assets/images/ChainOfTrust.png" alt=""></p>
+<ul>
+<li><p>The system first examines the end-entity’s certificate.</p>
+</li>
+<li><p>It then checks if the end-entity’s certificate was issued by a trusted Intermediate CA and then checks for the intermediate certificate’s signature.</p>
+</li>
+<li><p>Then it checks if the intermediate CA’s certificate was issued and signed by the trusted Root CA.</p>
+</li>
+<li><p>If every certificate in the chain can be validated by the certificate above it, all the way up to a trusted root CA, then the entire chain is trusted.</p>
+</li>
+<li><p>If any certificate in the chain is untrusted or has been tampered with, the chain is broken, and the end entity certificate is considered untrusted.</p>
+</li>
+</ul>
+<h2>Disadvantages:</h2>
+<ul>
+<li><p>If one of the certificates in the chain is revoked, then all of the chain becomes invalid.</p>
+</li>
+<li><p>Single Point of Failure</p>
+</li>
+<li><p>Certificates exchange EID of the user, which is the most sensitive and private data related to an eSIM</p>
+</li>
+<li><p>Moreover, the EID doesn’t follow a strict data type, it varies with conditions.</p>
+</li>
+<li><p>Verification of a certificate needs to be a step by step flow, first checking the end-entity certificate and then the validity of the issuing authority (all the intermediate CAs that were part of this chain) and the Root CA.</p>
+</li>
+</ul>
+
+  </div>
+</body>
+</html>

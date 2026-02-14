@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>Introduction</h1>
+<p>This documents specifies a technical specification for a standard format to be used for loading and installation of an interoperable Profile Package in a compliant eUICC. </p>
+<p>The eUICC (embedded UICC) and other components of remote provisioning system need to perform numerous functions in an open remote ecosystem which were previously carried out in personalisation centres of UICC vendors. To enable this a Profile is used in RSP solution to represent the functionality and configuration offered by UICC based SIM card modules for a subscription.</p>
+<p>The Profile Package, represents the structure of data to be built by the Profile Creator and to be loaded in the eUICC in order for the eUICC to be personalised according to the content of the Profile Package. </p>
+<blockquote>
+<p><strong>NOTE: Profile Package definition does not support 2G SIM applications by default.</strong></p>
+</blockquote>
+<h1>Profile Package General Structure</h1>
+<p>The Profile Package is a collection of <strong>Profile Elements (PE)</strong> which use a common description language independent of the transfer protocol. Each PE can be described and processed independently on compatible eUICCs (some PEs require a specific sequence as they need context of previous PEs to be processed).  An identification number is associated with every PE which can be used for accurate error reporting. Some examples of Profile Elements are: profile header, NAA, file system etc.</p>
+<p>The description of every PE in this specification is based on ASN.1 specified in <a href="https://www.itu.int/rec/T-REC-X.680-202102-I">[X.680]</a> and encoded in TLV (Tag Length Value) structures using DER (Distinguished Encoding Rule) encoding as specified in <a href="https://www.itu.int/rec/T-REC-X.690-202102-I/en">[X690]</a>.</p>
+<h2>Error Management</h2>
+<p>A Profile Element (PE) can be marked to indicate that supporting the feature described by the PE is mandatory. If the eUICC doesn’t support this feature, an error is sent to the Profile Creator, the Profile Package processing is stopped, and any already processed PEs will be discarded by the eUICC. If a PE is not flagged as mandatory, and the eUICC cannot install it or doesn’t support the feature, a warning will be issued, but the Profile Package processing may continue. The status message coding for this process is also defined later in this document.</p>
+<p>To prevent errors and warnings during Profile Package processing, the Profile Creator can audit the eUICC before building the Profile Package. This ensures that all features described in the Profile Package are fully supported by the eUICC, making the Profile installation more predictable. If this audit is skipped, the Profile may still function, but some features could be restricted.</p>
+<p>The eUICC features required to install the Profile are also listed in the Profile header. If the eUICC doesn’t support any of these features, it will return an error and immediately stop processing the Profile. This serves as a second check, particularly for features not included in the standardised list (such as proprietary features). This second mechanism complements the list of mandatory features encoded in the Profile header and is required for some specific features (e.g. proprietary features) that are not in the standardised list of features</p>
+<p>If a Profile Package is incorrectly defined (e.g., PEs not provided in the correct order, missing mandatory fields, or attempting to create an existing file), the behavior of the eUICC is not clearly specified. This could result in a Profile with unexpected behavior or failure of the installation, regardless of whether the PE is mandatory.</p>
+<h2>ASN.1 Module</h2>
+<p>The PE format is defined in a single, self-contained, ASN.1 definition module called &quot;<code>PEDefinitions</code>&quot;, with an ISO Object Identifier in the Trusted Connectivity Alliance namespace</p>
+<pre><code>-- ASN1START
+PEDefinitions {joint-iso-itu-t(2) international-organizations(23) tca(143)
+euicc-profile(1) spec-version(1) version-three(3)}
+DEFINITIONS
+AUTOMATIC TAGS
+EXTENSIBILITY IMPLIED ::=
+BEGIN
+EXPORTS UICCCapability; -- Definition to be used in remote provisioning
+specifications for eligibility check
+-- ASN1STOP
+</code></pre>
+<p>Breaking down the module:</p>
+<ol>
+<li>Module Name<ol>
+<li><code>PEDefinitions</code> is the name of the module</li>
+<li><code>{joint-iso-itu-t(2) international-organizations(23) tca(143) euicc-profile(1) spec-version(1) version-three(3)}</code> is an Object Identifier (OID) for this module</li>
+</ol>
+</li>
+<li>Definitions<ol>
+<li><code>DEFINITONS</code> marks the start of ASN.1 definition</li>
+<li><code>AUTOMATIC TAGS</code> means that the tags are defined automatically using the encoding rules unless a tag notation is present in the PE format definition</li>
+<li><code>EXTENSIBILITY IMPLIED</code> means that data types may contain additional elements not part of this specification. This is useful for processing PEs from a newer version of the specification. If an eUICC has to process these unknown values then it should either report a warning or an error using the code <code>invalid-parameter</code> as defined later in this document.</li>
+</ol>
+</li>
+<li>Begin and Exports<ol>
+<li><code>BEGIN</code> marks the start of ASN.1 module’s body</li>
+<li><code>EXPORTS UICCCapability</code> specifies that the type ‘UICCCapability’ is available for use by other modules.</li>
+</ol>
+</li>
+</ol>
+<p>Proprietary tags shall not be used inside the PEs defined in this specification, except inside <code>PENonStandard</code>.</p>
+<h2>IoT Minimal Profile Package</h2>
+<p>IoT Minimal Profile Package is meant for use in limited network bandwidth configurations. IoT profile allows provisioning of a simple package with a reduced number of PEs. The simplifications used by IoT Minimal Profile Package are:</p>
+<ul>
+<li>The Profile header contains an additional element <code>iotOptions</code>, including the PIX value which is used to create USIM AID</li>
+<li><code>PE-IoT</code> is used to create a simplified file system. This file system is suitable for the provisioning of a basic USIM configuration. Additional optional files can also be created using other PEs (e.g. <code>PEOPT-IoT</code>, <code>PE-GenericFileManagement</code>). PE-MF is not allowed. The file system shall be defined using at least the <code>PE-IoT</code></li>
+<li>The PIN and PUK values do not need to be specified in case default values suffice</li>
+<li>Default access rules are defined. These rules can be modified, extended or replaced if required.</li>
+</ul>
+<h2>Full Profile Package</h2>
+<p>This Profile Package type is used in all applications in which network bandwidth is not a limitation. For Full Profiles, the Profile Header shall NOT include the field <code>iotOptions</code>, <code>PE-IoT</code> and <code>PE-OPT-IoT</code>.</p>
+<h1>Profile Package Elements Definition</h1>
+<h2>Common Types</h2>
+<h3>General Purpose Types</h3>
+<p>The maximum allowed size of integers, octet strings and other data types which are referenced in other PE definitions are defined in this module to avoid ambiguity.</p>
+<pre><code>-- ASN1START
+-- Basic integer types, for size constraints
+maxUInt8 INTEGER ::= 255
+UInt8 ::= INTEGER (0..maxUInt8)
+maxUInt15 INTEGER ::= 32767
+UInt15 ::= INTEGER (0..maxUInt15)
+maxUInt16 INTEGER ::= 65535
+UInt16 ::= INTEGER (0..maxUInt16)
+maxUInt31 INTEGER ::= 2147483647
+UInt31 ::= INTEGER (0..maxUInt31)
+-- ASN1STOP
+</code></pre>
+<h3>Profile Specific Types</h3>
+<p>These types are referenced in other PE definitions as well.</p>
+<pre><code>-- ASN1START
+ApplicationIdentifier ::= OCTET STRING (SIZE(5..16))
+-- ASN1STOP
+</code></pre>
+<h3>PE Header</h3>
+<p>The PE Header is present at the beginning of all PEs described in this specification. A PE Header broadly contains the following information</p>
+<ul>
+<li>PE Identification Number</li>
+<li>Optional flag indicating mandatory support</li>
+<li>PE Type</li>
+<li>PE Length</li>
+</ul>
+<pre><code>-- ASN1START
+PEHeader ::= SEQUENCE {
+mandated NULL OPTIONAL,
+-- if set, indicate that the support of this PE is mandatory
+identification UInt15 -- Identification number of this PE
+}
+-- ASN1STOP
+</code></pre>
+<p><code>mandated</code> field indicates that the support for this PE is mandatory for the Profile to be provisioned onto an eUICC. If an eUICC cannot process a PE with this tag, it shall abort the processing of the Profile and return an error to Profile sender. The <code>identification</code> field shall be unique.</p>
+<p>The following snippet is a list of supported PEs</p>
+<pre><code>-- ASN1START
+ProfileElement ::= CHOICE {
+	header ProfileHeader,
+/* PEs */
+	genericFileManagement PE-GenericFileManagement,
+	pinCodes PE-PINCodes,
+	pukCodes PE-PUKCodes,
+	akaParameter PE-AKAParameter,
+	cdmaParameter PE-CDMAParameter,
+	securityDomain PE-SecurityDomain,
+	rfm PE-RFM,
+	application PE-Application,
+	nonStandard PE-NonStandard,
+	end PE-End,
+	rfu1 PE-Dummy, -- this avoids renumbering of tag values
+	rfu2 PE-Dummy, -- in case other non-file-system PEs are
+	rfu3 PE-Dummy, -- added here in future versions
+	rfu4 PE-Dummy,
+	rfu5 PE-Dummy,
+/* PEs related to file system creation using templates defined in this
+specification */
+	mf PE-MF,
+	cd PE-CD,
+	telecom PE-TELECOM,
+	usim PE-USIM,
+	opt-usim PE-OPT-USIM,
+	isim PE-ISIM,
+	opt-isim PE-OPT-ISIM,
+	phonebook PE-PHONEBOOK,
+	gsm-access PE-GSM-ACCESS,
+	csim PE-CSIM,
+	opt-csim PE-OPT-CSIM,
+	eap PE-EAP,
+	df-5gs PE-DF-5GS,
+	df-saip PE-DF-SAIP,
+	df-snpn PE-DF-SNPN,
+	df-5gprose PE-DF-5GPROSE,
+	iot PE-IoT,
+	opt-iot PE-OPT-IoT,
+...
+}
+
+PE-Dummy ::= SEQUENCE {
+}
+-- ASN1STOP
+</code></pre>
+<p>To ensure PEs are not sent in an order which creates unresolved dependencies during installation the following rules should be considered by the Profile Creator:</p>
+<ol>
+<li>Profile Header<br>Shall be the first element and provided only once in a Profile download</li>
+<li>PE-MF<br>May be provided once as the first element of the file system creation after the <code>ProfileHeader</code> in a Full Profile. If this PE is not used, the MF shall be created as the first element of the file system using the <code>PEGenericFileManagement</code> in a Full Profile. <code>PE-MF</code> is not allowed in the IoT Minimal Profile.</li>
+<li>PE-CD<br>This is optional and shall come after the creation of MF</li>
+<li>PE-TELECOM<br>This is optional and shall come after the creation of MF</li>
+<li>PE-USIM<br>This is optional and shall come after the creation of MF</li>
+<li>PE-OPT-USIM<br>This is optional and shall come after the creation of an ADF USIM</li>
+<li>PE-ISIM<br>This is optional and shall come after the creation of MF</li>
+<li>PE-OPT-ISIM<br>This is optional and shall come after the creation of an ADF ISIM</li>
+<li>PE-GSM-ACCESS<br>This is optional and shall come after the creation of an ADF USIM</li>
+<li>PE-PHONEBOOK<br>This is optional and shall come after the creation of an ADF USIM</li>
+<li>PE-DF-5GS<br>This is optional and shall come after the creation of an ADF USIM</li>
+<li>PE-DF-SAIP<br>This is optional and shall come after the creation of an ADF USIM</li>
+<li>PE-DF-SNPN<br>This is optional and shall come after the creation of an ADF USIM</li>
+<li>PF-DF-5GPROSE<br>This is optional and shall come after the creation of an ADF USIM</li>
+<li>PE-CSIM<br>This is optional and shall come after the creation of MF</li>
+<li>PE-OPT-CSIM<br>This is optional and shall come after the creation of an ADF CSIM</li>
+<li>PE-IoT<br>Shall be included once as first element of file system after <code>ProfileHeader</code> in an IoT Minimal Profile. Shall not be used in a Full Profile</li>
+<li>PE-OPT-IoT<br>This is optional and shall come after <code>PE-IoT</code></li>
+<li>PE-GenericFileManagement<br>Dependencies within the file system creation should be considered when using this PE</li>
+<li>PE-AKAParameters<br>If this PE is provided, it shall be present in the context of the creation of a NAA filesystem. It may be provided once or several times per NAA. If several sets of parameters are provided for one NAA, the set of parameters used by this NAA is not defined. This element is not allowed in the context of MF, SDs and applications.</li>
+<li>PE-PINCodes<br>PIN codes shall be created in context of their scope. Global PINs (Application PINs as per <a href="https://www.etsi.org/deliver/etsi_ts/102200_102299/102221/18.02.00_60/ts_102221v180200p.pdf">ETSI TS 102 221</a>) and Local PINs shall be provided once in PIN Context of creation of MF of UICC and DF/ADF respectively. The &quot;PIN Context&quot; is fixed by the first ADF/DF created by the previous PE which contains an ADF/DF using PE-Template or PEGeneric File Management.
+<code>PE-PINCode</code> and <code>pinStatusTemplateDO</code> usage adheres to the following rules<ol>
+<li>Every Global PIN referenced by a <code>pinStatusTemplateDo</code> shall be defined in the PIN Context of the MF</li>
+<li>All Local PINs referenced by a <code>pinStatusTemplateDo</code> shall be either defined in a parent ADF/DF or created in a subsequent <code>PE-PINCodes</code></li>
+<li>If the usage rules are not satisfied, the eUICC shall abort Profile processing and return the error code <code>pin-code-missing</code></li>
+</ol>
+</li>
+<li>PE-PUKCodes<br>May only be provided once within the context of the UICC file system (MF). It needs to include all PUK codes for the complete profile. If this PE is not present in the Profile Package then no PUK codes are defined.</li>
+<li>PE-SecurityDomain<br>Should be created after the creation of the file system, NAA parameters and PIN/PUK configuration</li>
+<li>PE-Application<br>Shall be provided after associated application’s SD is created</li>
+<li>PE-RFM<br>Shall be provided after the creation of SDs</li>
+<li>PE-NonStandard<br>May be provided in any position after Profile Header, exact restrictions vary on the application </li>
+<li>PE-End<br>Shall be provided once at the end of Profile Package</li>
+<li>PE-EAP<br>Use of this PE is optional. If used, it shall come after creation of the ADF which supports EAP. When a Profile contains an application that implements one or more EAP clients, the content of the EFDIR provided by the Profile Creator shall comply with the requirement defined in <a href="https://www.etsi.org/deliver/etsi_ts/102300_102399/102310/09.01.00_60/ts_102310v090100p.pdf">ETSI TS 102 310</a></li>
+</ol>
+<h2>Profile Header</h2>
+<h3>Profile Header Definition</h3>
+<p>The Profile Header PE is used to give an overview of contents of Profile to executing eUICC.</p>
+<blockquote>
+<p><strong>Profile Header is used only once and at the beginning of the Profile.</strong></p>
+</blockquote>
+<pre><code>-- ASN1START
+ProfileHeader ::= SEQUENCE {
+major-version UInt8, -- set to 3 for this version of the specification
+minor-version UInt8, -- set to 3 for this version of the specification
+profileType UTF8String (SIZE (1..100)) OPTIONAL, -- Profile type
+iccid OCTET STRING (SIZE (10)), -- ICCID of the Profile
+pol OCTET STRING OPTIONAL,
+eUICC-Mandatory-services ServicesList,
+eUICC-Mandatory-GFSTEList SEQUENCE OF OBJECT IDENTIFIER,
+connectivityParameters OCTET STRING OPTIONAL,
+eUICC-Mandatory-AIDs SEQUENCE OF SEQUENCE {
+aid ApplicationIdentifier,
+version OCTET STRING (SIZE(2))
+} OPTIONAL,
+iotOptions IotOptions OPTIONAL -- details for IoT Minimal Profile, mandatory
+for IoT Minimal Profiles
+}
+IotOptions ::= SEQUENCE {
+pix OCTET STRING (SIZE (7..11)) -- PIX value to be used for IoT Minimal
+Profiles
+}
+-- ASN1STOP
+</code></pre>
+<p>When the eUICC receives the Profile header, it must verify the <code>major-version</code>. If the version indicated in the Profile is not supported by the eUICC, the eUICC will return an <code>unsupported-profile-version</code> error and halt the Profile processing. The <code>minor-version</code> is informative, but it may indicate the Profile contains elements that the eUICC cannot process if it supports an older version of the specification. In such cases, these elements will be ignored unless they are marked as mandatory in the PE header.</p>
+<p>The <code>profileType</code> is an optional free-text field that may indicate details such as the Profile issuer’s name and the type of Profile.</p>
+<p>The <code>iccid</code> contains the Profile’s ICCID. For Full Profiles, the eUICC does not check the consistency of this value with ${EF_{ICCID}}$, and it is not used in this version of the specification. For IoT Minimal Profiles, the eUICC will use this value as the default content for ${EF_{ICCID}}$. It should be encoded in a non-swapped ITU E.118 format and padded with ‘F’ if fewer digits are used.</p>
+<p>The <code>pol</code> field contains the policy rules within the Profile (e.g., the POL1 value as defined by GSMA in <a href="https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2020/07/SGP.02-v4.2.pdf">SGP.02</a>). If this field is not provided in the Profile Package, a GSMA-compliant eUICC will set its value to all zeros. Profiles designed for other types of eUICCs should omit this element, and the eUICC will ignore its value.</p>
+<p>The <code>ServicesList</code> indicates the services that the eUICC must support to install the Profile. If a service listed in this sequence is not supported or recognised by the eUICC, the Profile Package installation will be aborted.</p>
+<pre><code>-- ASN1START
+ServicesList ::= SEQUENCE {
+/* Contactless */
+	contactless NULL OPTIONAL,
+/* NAAs */
+	usim NULL OPTIONAL,
+	isim NULL OPTIONAL,
+	csim NULL OPTIONAL,
+/* NAA algorithms */
+	milenage NULL OPTIONAL,
+	tuak128 NULL OPTIONAL,
+	cave NULL OPTIONAL,
+/* USIM/ISIM services */
+	gba-usim NULL OPTIONAL,
+	gba-isim NULL OPTIONAL,
+	mbms NULL OPTIONAL,
+/* EAP service */
+	eap NULL OPTIONAL,
+/* Application Runtime environment */
+	javacard NULL OPTIONAL,
+	multos NULL OPTIONAL,
+/* NAAs */
+	multiple-usim NULL OPTIONAL,
+	multiple-isim NULL OPTIONAL,
+	multiple-csim NULL OPTIONAL,
+/* Additional algorithms */
+	tuak256 NULL OPTIONAL,
+	usim-test-algorithm NULL OPTIONAL,
+/* File type */
+	ber-tlv NULL OPTIONAL,
+/* Linked files */
+	dfLink NULL OPTIONAL,
+/* Support of CAT_TP */
+	cat-tp NULL OPTIONAL,
+/* Support of 5G */
+	get-identity NULL OPTIONAL,
+	profile-a-x25519 NULL OPTIONAL,
+	profile-b-p256 NULL OPTIONAL,
+	suciCalculatorApi NULL OPTIONAL,
+/* Support of DNS Resolution */
+	dns-resolution NULL OPTIONAL,
+/* Support of GP Amd F SCP11 */
+	scp11ac NULL OPTIONAL,
+	scp11c-authorization-mechanism NULL OPTIONAL,
+/* Support of S16 mode as defined in GP Amd D and Amd F */
+	s16mode NULL OPTIONAL,
+/* Support of enhanced AKA algorithm defined in 3GPP */
+	eaka NULL OPTIONAL
+}
+-- ASN1STOP
+</code></pre>
+<p>The following table describes the feature support an eUICC needs in order to provide the associated service.</p>
+
+  </div>
+</body>
+</html>

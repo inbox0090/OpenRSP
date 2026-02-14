@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenRSP(Open Source Remote SIM Provisioning) - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>OpenRSP(Open Source Remote SIM Provisioning)</h1>
+<blockquote>
+<h5><em>Democratizing Consumer Telco Connectivity</em></h5>
+<p><em>Abstract</em> , Emerging eSIM technology is transforming telecommunications by enabling users to obtain mobile subscriptions over- the-air (OTA) through remote SIM profile provisioning.
+Unlike traditional SIM cards, eSIMs are embedded directly into devices via an Embedded Universal Integrated Circuit Card (eUICC), eliminating the need for physical stores and reducing the risk of SIM swap attacks.
+This shift democratizes consumer telecom infrastructure, enhances user experience, and lays the groundwork for a more secure, flexible mobile ecosystem.</p>
+<p><em>At the heart of this ecosystem</em> lies <strong>Remote SIM Provisioning (RSP)</strong>, the software protocol that manages eSIM life-cycle and securely delivers eSIM profiles to secure hardware(user device., embedded UICC chip) through multiple interacting components.
+When a user selects a subscription plan, the Local Profile Assistant (LPA) on the device sends an intent to the Subscription Manager Data Preparation (SM-DP+) server, which generates and certifies the profile using Public Key Infrastructure (PKI) and X.509 certificates issued by GSMA-compliant entities.
+The profile is then authenticated and installed on the eUICC, allowing seamless access to cellular services.</p>
+<p><em>Despite its promise</em>, RSP remains immature, with inconsistent security implementations leading to vulnerabilities.
+<strong><em>The telecom industry continues to face data breaches, and as eSIM adoption accelerates — with half a billion devices shipped in 2023 and projections of 9 billion by 2030 — ensuring interoperability and robust security across devices and carriers becomes increasingly urgent.</em></strong></p>
+<p><em>We present OpenRSP</em>, a decentralized protocol addressing the current RSP vulnerablities and enhances security, privacy, and interoperability of multiple parties responsible to securely provision eSIMs through <em>cutting-edge cryptographic techniques, smart contracts, decentralized blockchains and Trusted Execution Environment(TEEs)</em>.
+OpenRSP replaces centralized trust points with blockchain and smart contracts, enabling independent verification of transactions. It integrates zero-knowledge proofs (ZKPs) within the X.509 certificate chain to protect sensitive information and introduces Trusted Execution Environments (TEEs) for user plane data integrity with local-first compute. By eliminating single points of failure and empowering entities to collaboratively manage profiles in a trustless environment, OpenRSP addresses the critical challenges of RSP. This approach fortifies telecom infrastructure, safeguards consumer data, and promotes a more resilient, open, and secure mobile ecosystem.</p>
+</blockquote>
+<h1>Preliminaries</h1>
+<h2>eSIM</h2>
+<blockquote>
+<p><strong>eSIM exemplifies hardware-software co-design by integrating secure hardware with flexible software to enable seamless, remote mobile connectivity.</strong></p>
+</blockquote>
+<h2>Remote SIM Provisioning</h2>
+<blockquote>
+<p>Remote SIM provisioning is a specification realized by GSMA that allows consumers to remotely activate the subscriber identity module (SIM) embedded in a portable device such as a smart phone, smart watch, fitness band or tablet computer. The specification was originally part of the GSMA&#39;s work on eSIM and it is important to note that remote SIM provisioning is just one of the aspects that this eSIM specification includes.</p>
+</blockquote>
+<h4>GSMA</h4>
+<blockquote>
+<p>The GSM Association (commonly referred to as &#39;the GSMA&#39; or Global System for Mobile Communications, originally Groupe Spécial Mobile) is a non-profit industry organisation that represents the interests of mobile network operators worldwide. More than 750 mobile operators are full GSMA members and a further 400 companies in the broader mobile ecosystem are associate members.</p>
+</blockquote>
+<hr>
+<h2>Persona and Interactions for RSP</h2>
+<ol>
+<li><strong>Consumer</strong> : Sends intent by selecting a telco/data plan from an array or list of plans provided by <em><strong>MNO</strong>(Mobile Network Operator)</em>.</li>
+<li><strong>MNO</strong> : Orders <em><strong>SM-DP+</strong>(Subscription Manager Data Preparation)</em> to create an eSIM profile of the selected telco/data plan and delivers it to respective user device.</li>
+<li><strong>SM-DP+</strong> : A server-side platform that manages eSIM profiles, prepares eSIM profiles with carrier information and credentials, enables communication between the device and the carrier network via <em><strong>LPA</strong>(Local Profile Assistant)</em> and securely stores and delivers eSIM profiles to devices.</li>
+<li><strong>LPA</strong> : A system application, a software component within eSIM-enabled devices that manages eSIM profiles, interacts with the <em><strong>eUICC</strong>(embedded Universal Integrated Circuit Card) chip</em> within the device to store and manage eSIM profile, enabling seamless downloading, installation, and management of mobile network profiles without needing physical SIM cards.</li>
+<li><strong>eUICC Chip</strong> : Simply put, it&#39;s a SIM card component that lets you switch mobile network operators (MNOs) remotely.</li>
+</ol>
+<img width="937" alt="Screenshot 2024-10-14 at 9 10 32 PM" src="https://github.com/user-attachments/assets/b8b69571-2d4e-4e80-850a-b5e867434349">
+
+<h1>eSIM</h1>
+<p>The eSIM <em>technology</em> combines the eUICC chip(hardware) and SM-DP+(software),<br>defines the rules as a <em>protocol</em> for communication between multiple entities, user, MNO, SM-DP+, LPA &amp; eUICC and<br>finally as a <em>system</em>, integrates these elements to <strong>achieve secure remote SIM provisioning</strong>. </p>
+<blockquote>
+<p>📰 <strong>Half a billion</strong> eSIM-capable devices were shipped in 2023, <strong>Over 9 billion</strong> to be shipped by 2030, <strong>Nearly 70%</strong> proportion cellular devices eSIM capable by 2030.</p>
+</blockquote>
+<h2>Structure</h2>
+<p>eSIMs adopt a domain-based architecture to separate functionalities and enhance security. This approach divides the SIM&#39;s roles into distinct domains, each serving specific purposes.</p>
+<p><strong>The concept of &quot;domains&quot; is a structural approach to segregate the functionalities and responsibilities within the SIM.</strong></p>
+<p>In eUICC  and eSIM (embedded Subscriber Identity Module) technology, domains are used as abstractions to segregate different functionalities, stakeholders, and operational scopes. This abstraction ensures clear separation of concerns and provides flexibility, scalability, and security in managing mobile connectivity. Here are the main domains commonly used:</p>
+<blockquote>
+<p>Unlike traditional SIM cards, eSIMs can be integrated into a System-on-Chip (SoC) or used as upgradable components via APIs like the Android 9 eSIM APIs. GSMA certification mandates that sensitive personalization data—such as Ki, OPc, and 5G keys—be securely processed within the eSIM hardware, eliminating the risk of data extraction. A critical feature of eSIMs is enterprise ownership, granting full control over security configurations, applications, and the selection of operator profiles.  </p>
+</blockquote>
+<h2>Domains in eSIM</h2>
+<h4>1. Subscription Management Domain</h4>
+<p>The <strong>subscription management domain</strong> handles the provisioning, management and deletion of Operator Profiles on eUICC-enabled devices. There are two components in this domain:</p>
+<ul>
+<li><p><strong>a)</strong> SM-DP (Subscription Manager - Data Preparation)</p>
+<ul>
+<li>Typically managed by the MNOs (Mobile Network Providers).</li>
+<li>Generates and encrypts eSIM profiles.</li>
+<li>Preapares profiles for provisioning and send encrypted profiles to the SM-SR for delivery to target eUICC.</li>
+</ul>
+</li>
+<li><p><strong>b)</strong> SM-SR (Subscription Manager - Secure Routing)</p>
+<ul>
+<li>Managed by a trusted thrid-party or MNO.</li>
+<li>Acts as a conrtrol plane for SM-DP and eUICC interactions.</li>
+<li>Responsible for securely routing the encrypted profile from SM-DP to eUICC.</li>
+</ul>
+</li>
+</ul>
+<h4>2. eUICC Domain</h4>
+<p>The <strong>eUICC domain</strong> provides a secure, tamper-resistant hardware platform for hosting multiple operator profiles. This domain consists of following sub-domains:</p>
+<ul>
+<li><strong>a)</strong> Profile Domain<ul>
+<li>Respresents individual operator profiles stored on eUICC.</li>
+<li>Contains credentials and settings necessary for network authentication.</li>
+<li>Multiple profiles can exist on an eUICC but the number of active profiles depends on device capabailities.</li>
+</ul>
+</li>
+<li><strong>b)</strong> Platform Domain<ul>
+<li>Manages overall eUICC system functionalities.</li>
+<li>Provides scurity features and enforces policies for profile management.</li>
+<li>Facilitates communication between the eUICC, device, and subscription management systems.</li>
+</ul>
+</li>
+</ul>
+<h4>3. Device Domain</h4>
+<p>The <strong>device domain</strong> domain is responsible for interactions between eUICC and the device hosting it. This domain consists of following sub-domains:</p>
+<ul>
+<li><strong>a)</strong> Host Device Domain<ul>
+<li>Represents the hardware device (e.g., smartphone, tablet, IoT device) containing the eUICC.</li>
+<li>Communicates with the eUICC for operations such as profile activation, deactivation, or switching.</li>
+<li>Runs the mobile OS or applications interacting with the eUICC.</li>
+</ul>
+</li>
+<li><strong>b)</strong> User Interface Domain<ul>
+<li>Provides a user-friendly interface for managing eSIM profiles (e.g., selecting a profile to activate or deleting a profile).</li>
+<li>Accessible via the settings or a dedicated application.</li>
+<li>Encapsulates functionalities of LPA (Local Profile Assistant)</li>
+</ul>
+</li>
+</ul>
+<h4>4. Connectivity Domains</h4>
+<p>The <strong>connectivity domain</strong> encompasses the interfaces and protocols used for connectivity and communication. It consists of fololowing sub-domains:</p>
+<ul>
+<li><strong>a)</strong> Over-The-Air (OTA) Domain<ul>
+<li>Includes mobile network infrastructure used for profile activation and connectivity.</li>
+<li>Uses secure protocols (e.g., GSMA’s RSP standard) to communicate between the SM-SR and eUICC.</li>
+<li>Enables the secure provisioning of new keys, certificates, or updates to the eSIM.</li>
+</ul>
+</li>
+<li><strong>b)</strong> Communication Network Domain<ul>
+<li>Includes mobile network infrastructure used for profile activation and connectivity.</li>
+<li>Ensures the eSIM profile works with the corresponding MNO.</li>
+</ul>
+</li>
+</ul>
+<h4>5. Security Domain</h4>
+<p>The <strong>security domain</strong> is dedicated to manage sensitive cryptographic operations. It is fundamental in eUICC and eSIM protocol to protect data and ensure trustworthiness. It has the following sub-domains:</p>
+<ul>
+<li><strong>a)</strong> Secure Element (SE) Domain<ul>
+<li>The hardware-based tamper-resistant element hosting the eUICC.</li>
+<li>Protects credentials, cryptographic keys, and profiles from unauthorized access.</li>
+</ul>
+</li>
+<li><strong>b)</strong> Cryptographic Domain<ul>
+<li>Enforces security protocols and encryption for profile delivery, installation, and communication.</li>
+<li>Uses Public Key Infrastructure (PKI) and other cryptographic methods for authentication and data integrity.</li>
+</ul>
+</li>
+</ul>
+<p>This domain-based architecture adds a layer of abstraction and security, allowing eSIMs to serve it purpose ensuring compliance with security and regulatory requirements.</p>
+<h3>eSIM Installation</h3>
+<img width="911" alt="Screenshot 2024-10-09 at 4 33 40 PM" src="https://github.com/user-attachments/assets/837164db-3ade-431b-a16f-53724a9b87b0">
+---
+
+<h3>X.509 Certificates and Chain of Trust</h3>
+<p>The Chain of Trust in X.509 certificates is a hierarchical structure used to verify the authenticity of digital certificates.<br>It begins with a Root Certificate Authority (Root CA), which is inherently trusted and widely distributed in systems and browsers.<br>The Root CA issues and signs certificates for Intermediate Certificate Authorities (Intermediate CAs), which in turn issue certificates to End-Entities (Leaf Certificates), such as websites or users.<br>To establish trust, each certificate in the chain must be verified by the certificate above it, with the process starting from the end-entity’s certificate and moving up to the intermediate and root certificates. If any part of this chain is invalid, revoked, or tampered with, the entire chain is considered untrusted, which compromises the security of the system. Read more about Chain of Trust <a href="./CI/Readme.html">here</a></p>
+<hr>
+<h1>RSP Architecture:</h1>
+<blockquote>
+<p>[!NOTE]
+All the acquired knowledge and new RnD is started from <a href="https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2023/12/SGP.21-V3.1.pdf">RSP Architecture SGP.21 V3.1</a> with focus on consumer RSP.</p>
+<p>Refer to this <a href="https://guyphy.notion.site/Supplementary-Reading-1299492854b480c78b66f080a823bb4b">document</a> for detailed Consumer eSIM Profile Info.</p>
+</blockquote>
+<p>The Remote SIM Provisioning Architecture, The interaction between components and inner working is represented by ES modules.
+<img src="https://github.com/user-attachments/assets/30bb39db-5c26-4c9c-b46e-1a01452525bf" alt="RSP-Architecture"></p>
+<h3>Major Componenets:</h3>
+<ul>
+<li>Certificate Issuer(CI)</li>
+<li>Operator</li>
+<li>Mobile Service Provider</li>
+<li>SM-DP+ (Data Preparation)</li>
+<li>SM-DS (Discovery Service)</li>
+<li>LPA (Device App)</li>
+<li>eUICC (embedded chip)</li>
+</ul>
+<h3>Principles</h3>
+<p>All parties either implementing or operating systems based on these specifications should be aware that any data items passed between system elements that can be used to identify an individual can be classified as personal data (as defined in the General Data Protection Regulation (EU) 2016/679). Responsibility for the management of Personal Data and compliance with any necessary legislation lies with implementing and operating organisations, according to each organisation’s respective legal status with respect to the data processes (i.e. whether the entity acts as a data controller or as a data processor).</p>
+<h3>High Level Authorized Parties</h3>
+<blockquote>
+<p>The requirement of GSMA certification is that personalisation packet is decoded inside the chip and so there is <strong>no way to dump Ki, OPc and 5G keys.</strong>
+Another important aspect is that the <strong>eSIM is owned by the enterprise</strong>, and this means that the enterprise now has full control of the security and applications in the eSIM, and which operators profiles are to be used.</p>
+</blockquote>
+<ul>
+<li>root GSMA CI</li>
+<li>sub CI</li>
+<li>EUM</li>
+<li>OEM</li>
+<li>Operator</li>
+</ul>
+<hr>
+<h1>Governance Of Secure Elements</h1>
+<p>‼️ Using embedded Secure Elements inside the smartphone is a matter of business agreements and governance, not a technological issue.  </p>
+<h3>1. Embedded Secure Element</h3>
+<ul>
+<li>Owned by smartphone manufacturer</li>
+<li>eSE management controlled by smartphone manufacturer</li>
+<li>Secure provisioning addressed using Secure Element Issuer Trusted Service manager (SEI-TSM) server</li>
+</ul>
+<h3>2. Embedded SIM</h3>
+<ul>
+<li>Owned by smartphone manufacturer</li>
+<li>Root Certificate of GSMA pre-installed and profile download contralled by the GSMA</li>
+<li>Secure Provisioning done with Subscription Manager Data Preparation(SM-DP) server</li>
+</ul>
+<h3>3. Embedded SIM with SAM(Secured Application for Mobile)</h3>
+<ul>
+<li>Owned by smartphone manufacturer</li>
+<li>Root Certificate Of Member State pre-installed</li>
+<li>Secure provisioning done with Secured Application for Mobile Service Manager (SAM-SM)</li>
+</ul>
+<p>💡<strong>Industries who found the way to access secure elements so far</strong> are:</p>
+<ul>
+<li>Mobile Network Operator</li>
+<li>Banks and Payment Providers</li>
+<li>Transports</li>
+<li>Car Makers</li>
+</ul>
+<blockquote>
+<p>[!NOTE]
+As we have now touched every aspect of eSIM and RSP, we move forward with the problems~</p>
+</blockquote>
+<hr>
+<h2>Problem</h2>
+<p><em>The problem with RSP lies in trust, security, transparency, and automation in the process of remote SIM provisioning (RSP), which could potentially be solved using smart contracts and modern cryptography.</em></p>
+<blockquote>
+<p>The <a href="https://en.wikipedia.org/wiki/Remote_SIM_provisioning">RSP</a> standard that remotely provision eSIM to user devie is based on a mechanism which revolves around exchanging keys and signing certificates between the device and the mobile network operator (MNO). These keys and certificates are used to verify the authenticity of the device and establish a secure and encrypted connection.
+And the security relies on trusted parties (central authority), The device manufacturers here play a crucial role along with OS to make sure not reveal eSIM profile.
+This also makes the environment restricted and later a closed industry.</p>
+</blockquote>
+<h3>❗ <a href="https://github.com/Blockchain-Powered-eSIM/Kokio-docs/wiki/Problems-With-eSIMs">eSIM Problem Summary</a></h3>
+<h2>Challenges:</h2>
+<ol>
+<li><p><strong>Trust Between Service Providers and Consumers</strong>: Consumers must trust the remote provisioning process carried out by mobile operators or third-party service providers to be secure and private. Currently, this process requires reliance on intermediaries (like Subscription Managers) to manage SIM profiles and switch between mobile operators. This raises concerns about data security, privacy, and the handling of SIM profiles.</p>
+</li>
+<li><p><strong>Complexity in Profile Management</strong>: Managing multiple profiles, especially when different service providers are involved, can be cumbersome. The current system involves centralized entities, making it prone to inefficiencies or even misuse of consumer data.</p>
+</li>
+<li><p><strong>Manual Processes and Delays</strong>: Even though remote provisioning allows flexibility, manual intervention is still required at various stages (like authentication, profile switching, and payment settlement). This introduces potential delays and human errors.</p>
+</li>
+<li><p><strong>Unnecessary TLS Encapulation</strong>: The security of RSP depends unnecessarily on it being encapsulated in a TLS tunnel, Interfaces within RSP over TLS are prone to passive adversaries. TLS isn’t just a privacy layer — it&#39;s doing core security work, which is brittle.</p>
+</li>
+<li><p><strong>Privacy within the Protocol</strong>: The RSP protocol lacks robust privacy measures to safeguard interactions between entities. Sensitive information, such as unique identifiers, is frequently shared during provisioning and profile switching. This exposure increases the risk of data leaks and unauthorized tracking, as adversaries can correlate interactions to identify users and their network preferences.</p>
+</li>
+<li><p><strong>No User Plane Data Integrity</strong>: The current RSP protocol fails to ensure the integrity of user plane data, leaving it vulnerable to tampering or unauthorized modification. This issue is critical as compromised user plane data can lead to security risks, such as data corruption, injection attacks, or unauthorized access to network resources.</p>
+</li>
+</ol>
+<h3>❗ <a href="https://github.com/orgs/Blockchain-Powered-eSIM/discussions/1#discussioncomment-12732458">RSP Failure Summary</a></h3>
+<hr>
+<h1>Open Source Remote SIM Provisioning (OpenRSP)</h1>
+<blockquote>
+<p>An <strong>Open Source Democratized <a href="https://github.com/Blockchain-Powered-eSIM/eSIM-Wallet/wiki/Remote-SIM-Provisioning">Remote SIM Provisioning</a></strong>, providing open ways for entities collaborate for respective operations and derive benefits accordingly.
+<em><strong>Protecting sensitive information</strong></em> of entities and users with strong access controls and educating to upgrade respectively,
+<em><strong>Introducing User plane data integrity with gurantee, Ownership with verifiability and improving privacy within the protocol</strong></em> by leveraging
+<em><strong>state-of-art cryptography &amp; TEEs, blockchain &amp; smart contracts</strong></em> to addresse the problem and challenges faced in RSP , manage end-to-end eSIM operations and maintain data privacy &amp; security , integrity &amp; authencticity.
+<em>A system for a modern digital world, where everyone around the globe are connected(more connecting everyday) with telecom and data networks.</em>
+With modern tech, secure-by-design and open source principle , <strong>OpenRSP delivers a trustless system in telecom industry which allows consumers to do more than just communicate.</strong></p>
+</blockquote>
+<h1>Introduction</h1>
+<p>THe rapid adoption of eSIM technology is revolutionizing elecommunications by enabling users to remotely provi- sion and manage mobile subscriptions without physical SIM cards. At the center of this transformation lies Remote SIM Provisioning (RSP), a protocol designed to securely deliver and manage eSIM profiles over-the-air (OTA). This advance- ment streamlines consumer access to mobile networks, reduces logistical overhead, and mitigates risks like SIM swap attacks. Yet, the current RSP ecosystem remains reliant on centralized trust authorities — device manufacturers and mobile network operators (MNOs) — limiting transparency, user ownership, and security resilience.
+In the existing model, profile provisioning and lifecycle management depend on secure exchanges of keys and certifi- cates, with authentication processes that expose sensitive data to centralized servers. This centralized architecture introduces single points of failure, while the lack of user-controlled cryp- tographic processes leaves consumers without true ownership of their eSIM profiles. As the ecosystem grows — with an estimated 9 billion eSIM-enabled devices expected by 2030 — these limitations pose significant scalability and security challenges.</p>
+<p>In the existing model, profile provisioning and lifecycle management depend on secure exchanges of keys and certifi- cates, with authentication processes that expose sensitive data to centralized servers. This centralized architecture introduces single points of failure, while the lack of user-controlled cryp- tographic processes leaves consumers without true ownership of their eSIM profiles. As the ecosystem grows — with an estimated 9 billion eSIM-enabled devices expected by 2030 — these limitations pose significant scalability and security challenges.</p>
+<p>Open Source Remote SIM Provisioning (OpenRSP) ad- dresses these challenges by decentralizing control, removing reliance on traditional trusted parties, and empowering users with cryptographic ownership of their profiles. By leverag- ing blockchain, smart contracts, and zero-knowledge proofs, OpenRSP eliminates the need for centralized certificate author- ities, allowing entities and consumers to verify transactions independently. The protocol also aims to utilise TEEs to execute for more consumer side operations on user equipment and define user-plane data integrity with scope of gurantee and strengthening overall security.
+Through an open-source, secure-by-design approach, OpenRSP redefines mobile provisioning, transforming eSIM infrastructure into a transparent, resilient, and user-centric ecosystem. This evolution not only enhances security and privacy but also democratizes access to mobile connectivity, paving the way for a future where users have complete autonomy over their digital identities.</p>
+<p>OpenRSP, an Open Source Remote SIM Provisioning protocol, represents a new era in mobile connectivity, addressing the limitations of traditional systems while ensuring robust security, privacy, and user ownership. As the world becomes increasingly connected through telecom and data networks, the reliance on secure communication protocols is paramount. Cryptography plays a vital role in solving fundamental issues related to privacy, security, integrity, and authenticity, which form the foundation of modern digital infrastructure. As a protocol, RSP is continuosly evolvolving and it&#39;ll be the same until consumers have full ownership. Current RSP standards are dependent on central authority for trust, where device manufacturers and mobile network operators (MNOs) control the provisioning of eSIM profiles and by-design the ownership of consumer eSIM profile is held by Operators. Security is derived by exchange of keys and certificates between devices and MNOs, leading to a restricted and closed environment that lacks transparency and user empowerment. Authentications within the server reveals sensitive information and complexity can be improved by improving the design.
+OpenRSP leverages modern cryptographic protocols and integrates smart contract technology to introduce a trustless system, removing reliance on traditional trusted parties. By decentralizing the control over eSIM profiles and allowing consumers to own and manage their profiles independently, OpenRSP empowers users in ways previously unexplored in the telecom industry. This innovative approach not only enhances security but also promotes greater transparency and consumer rights.
+Through the use of the open source eSIM Smart Wallet, OpenRSP resolves key issues inherent in the RSP stack. It removes the need for profiles to be stored in centralized data centers and enables independent service providers to load profiles directly onto devices. This shift enhances user control, ensuring that consumers have full ownership of their digital identity and profiles.
+Built on the principles of secure-by-design, OpenRSP establishes a decentralized, transparent, and user-centric approach to mobile provisioning. It redefines how we view connectivity, empowering users to do more than just communicate while fostering a more open and secure telecom ecosystem.</p>
+<h2>Approach</h2>
+<p>Our approach is open source and aims to democratize remote SIM provisioning (RSP) by maintaining sensitive information confidential, enhancing privacy, and strengthen- ing security within the protocol. We address the existing issues and technical challenges in RSP by leveraging smart contracts, blockchain, and modern cryptographic primitives.
+Smart contracts eliminate the need for centralized, certified data centers to manage eSIM profiles, decentralizing con- trol and giving consumers true ownership of their digital identities. By integrating zero-knowledge proofs (ZKPs) for proving rather disclosure of information and TEEs for secure local computation, OpenRSP ensures a trustless, verifiable, and privacy-preserving ecosystem. Blockchain anchors the protocol’s security, while distributed consensus replaces the reliance on mobile network operators (MNOs) and device manufacturers as sole trust authorities. This comprehensive approach not only mitigates security vulnerabilities but also fosters an open, collaborative environment where stakeholders, entities, and users collectively contribute to the evolution of a more transparent and resilient telecom infrastructure.</p>
+<h2>Modern Cryptography</h2>
+<p>Modern Cryptoraphy helps in securing digital information, interactions between parties, transactions and distributed computations. Also provides many tools to avail data integrity, introduce or improve privacy withing a protocol. There are many cryptographic primitives that can be used to design and improve RSP as a protocol, ZKP(Zero Knowledge Proofs), FHE(Fully Homomorphic Encryption), WE(Witness Encryption), FE(Functional Encryption). For now, we&#39;ll focus on a ZKP and move to examine other primitives later...</p>
+<h3>Zero Knowledge Proving System (ZKPs)</h3>
+<p>Zero Knowledge Proofs and Proving Systems is a groundbreaking tool to achieve goals for modern digital world.
+In the world of sharing, exposure or leakage of information, ZKP provides a protocol where prover share nothing but the proof that he holds the right information to follow the respective protocol and verifier verifies accordignly.</p>
+<ul>
+<li><strong>Can you prove you followed the process without revealing the underlying details?</strong></li>
+<li><strong>Can you prove an outcome is valid without disclosing the steps that led to it?</strong></li>
+<li><strong>Can you verify a claim without revealing anything beyond the claim itself?</strong></li>
+</ul>
+<p>of-course you need to define what it means not to reveal anything else.</p>
+<p><strong>These question leads to the birth of first Zero Knowledge Proof(by a different name).</strong></p>
+<h3>Zero Knowledge Proofs in RSP,</h3>
+<ol>
+<li><strong>zkCX</strong> <em>(Zero Knowledge Certificate Exchange)</em> : Certificate Authentication without Revealing the Certificate Contents and ZKProofs for Revocation Checking</li>
+<li><strong>XX (ZKP for EID Privacy)</strong> (<em>if this is only the motive and system entity&#39;s aren&#39;t dependent, then just hiding EID using another primitive will be better choice</em>) <strong>OT</strong></li>
+<li><strong>XX (ZK SM-DP+ Authentication)</strong> (_the sm-dp+ server have all the sensitive information at the end of mutual auth, the data being stored keeps adding on throughout auth, even if you hide half of the data stored, you still have everything much to identify end user) <strong>Tackle with 2PC LPA &lt;-&gt; SM-DP+ and SM-DP+ &lt;-&gt; eUICC</strong></li>
+<li><strong>ZK Secure TLS Communication</strong> : TLS Tunnel Dependency, eSIM Profile activation-code approach is critically dependent on TLS to protect the activation code. TLS should remain only as a privacy layer (e.g., to hide identifiers from network observers).</li>
+</ol>
+<h2>Directions for advancements in privacy of RSP as a protocol</h2>
+<h3>Trust Distribution, same certficates</h3>
+<p><img src="assets/images/OpenRSP_CI_ZKP_Solution.png" alt="Proving X.509 certificates with ZKP"></p>
+<p>While the GSMA holds the authority to issue the X.509 certificates, and the intermediate CAs issue it to the intermediates/end-entity below them in hierarchy, the end-entities need to Trust the Proof chain and they are pretty much clueless about the authenticity of the X.509 certificates held by their &quot;higher-ups&quot; in the chain until each certificate has been verified every time. These certificates act as the proof of authority of the CA and, the X.509 certificate itself is shared between the various entites participating in the RSP and these certificates contain various private/sensitive data.<br>The solution aims to remove the trust from the GSMA CI to the ZKP Verifier (which verifies the authenticity of the X.509 certificate and the verifier is publicly available on-chain ready to be verified by anyone) and each entity creates their own ZKP proof for their certificate. This allows the protocol to authenticate the participants without revealing their X.509 certificates, or any sensitive data in the certificates.<br>A central registry will record the proofs on-chain and these proofs might be used to prove the authenticity of an existing certificate (until a certain time perios) without having the need to generate a new proof for every interaction happening between the same set of entities in a given span of time.  </p>
+<blockquote>
+<p>The idea is still under development and there might be significant changes in future.</p>
+</blockquote>
+<h3>More Privacy, No certificates</h3>
+<p>It includes modern authentication for eSIMs, ensuring their validity and enabling users to prove ownership of eSIM profiles to network providers without compromising their private credentials. One key aspect of our approach is the utilization of the eUICC unique identifier (<a href="./eUICC/EID/README.html">EID</a>) to create a Secure Identifier (SSID/ZKID/DID). The EID is inherently unique and tied to the device&#39;s hardware, serving as a robust form of two-factor security. By combining this hardware-backed identifier with “<em>something you know</em>&quot; (e.g., user credentials) and &quot;<em>something you are</em>&quot; (e.g., biometric data), we can enhance privacy-focused encryption and authentication for outsourced data and industry-wide collaboration. Thinking about OpenRSP incorporating the secure identifier, an advanced framework that leverages state-of-the-art cryptographic techniques to address these challenges.</p>
+<p>OpenRSP can incorporate two key innovations, Identity-Based Non-Interactive Key Exchange (IBNIKE) for Secure Identifier (SSID/ZKID) generation and Multi-Party Oblivious Transfers (MPOT) using Garbled Circuits for secure interactions within the RSP ecosystem. IBNIKE enables the generation of unique, privacy-preserving identifiers for end users without compromising their personal data. MPOT ensures secure collaboration between multiple entities involved in eSIM provisioning, safeguarding user privacy and system integrity.</p>
+<p>OpenRSP represents a significant advancement in eSIM provisioning technology, offering a secure and privacy-preserving solution that meets the evolving needs of mobile network operators, device manufacturers, and end users. This draft will continue to improve and serve as a comprehensive guide for stakeholders interested in adopting OpenRSP to enhance the security and privacy of their eSIM ecosystems.</p>
+<hr>
+<p>We will be providing a detailed analysis of the theory, implementation, challenges and potential benefits of incorporating these advanced cryptographic techniques into eSIM technology.
+Our result will demonstrate that the proposed framework not only significantly improves the security and privacy of the RSP process but also lays the foundation for a more trustworthy and collaborative environment in the digital communication domain.</p>
+<p>Work in progress . . .</p>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Manager – Discovery Service (SM-DS) - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>Subscription Manager – Discovery Service (SM-DS)</h1>
+<h2>Overview</h2>
+<p>The role of the SM-DS is to,  </p>
+<ul>
+<li>Provide mechanisms that allow an SM-DP+ to inform the LDS within any Device that an SM-DP+ wishes to communicate with it.</li>
+<li>The purpose of the SMDS to LDS communication SHALL be informing the LDS of a pending Event.</li>
+</ul>
+<p>The principle of operation remains the same for all use cases,<br><em><strong>The SM-DP+ will send an Event Registration message for a target Device to an SM-DS.</strong></em>  </p>
+<p>In a simple deployment, only the Root SM-DS is configured on the eUICC.</p>
+<ul>
+<li>The Root SM-DS address is unique and filled in the eUICC.</li>
+<li>The LDS in the target Device polls the Root SM-DS using the same logical location.</li>
+<li>When the Root SM-DS has an Event-ID for the target Device it will respond with the SM-DP+ address, or</li>
+<li>If there is no Event-ID the response will be a null response.</li>
+</ul>
+<p>In a deployment with cascaded SM-DSs, the SM-DP+ will send an Event Registration to an,</p>
+<ul>
+<li>Alternative SM-DS, which may not be configured as the Root SM-DS on the eUICC.</li>
+<li>This alternative SM-DS will cascade the Event Registration to the Root SM-DS.</li>
+<li>The LDS in the target Device polls the Root SM-DS and will receive the Alternative SM-DS address.</li>
+<li>It will then request the Event from the Alternative SM-DS, which will respond with the SM-DP+ address.</li>
+</ul>
+<img width="578" alt="Screenshot 2024-10-07 at 4 07 13 PM" src="https://github.com/user-attachments/assets/2d5562ad-8ddc-4ca2-8437-36a067339389">
+
+<h2>Implementation</h2>
+<p>Two configurations of the SM-DS MAY exist:</p>
+<ul>
+<li>A Root SM-DS</li>
+<li>An Alternative SM-DS</li>
+</ul>
+<blockquote>
+<p><strong>The Root SM-DS is configured at the time of Device manufacture and is invariant.</strong></p>
+</blockquote>
+<p><img src="../assets/images/SM-DS_implementation.png" alt="SM-DS Implementation" title="SM-DS Implementation"><br>SM-DS Implementation</p>
+<h2>Implementation Guidelines:</h2>
+<p>The following statements SHOULD be considered when defining a technical implementation:</p>
+<ul>
+<li>A competitive environment on the supply of SM-DS services SHOULD be favoured by the approach.</li>
+<li>There SHOULD be no single-points-of-failure.</li>
+<li>Implementation SHOULD inherently provide both vertical and horizontal performance/scalability.</li>
+<li>There SHOULD be no need for pre-registration of Devices or eUICCs at a certain SM-DS.</li>
+</ul>
+<h2>Functions</h2>
+<p>The SM-DS supports mainly four functions which are described as</p>
+<table>
+<thead>
+<tr>
+<th>Function Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Event Registration</td>
+<td>This function allows SM-DS to store an Event Record received from an SM-DP+ server.</td>
+</tr>
+<tr>
+<td>Event Deletion</td>
+<td>This function allows an SM-DP+ to delete it’s own Event Record registered in the SM-DS server.</td>
+</tr>
+<tr>
+<td>Event Checking</td>
+<td>This function provides the presence of any Event Records upon an Event Checking request from any enquiring LDS.</td>
+</tr>
+<tr>
+<td>Event Retrieval</td>
+<td>This function provides all registered Event Records for any LDS sending a Discovery Request</td>
+</tr>
+</tbody></table>
+<h3>Event Registration Procedure</h3>
+<p>The procedure steps for Event Registration/Deletion in the figure below<br><img src="../assets/images/SM-DS_Event_regDel.png" alt="SM-DS Event Registration-Deletion" title="SM-DS Event Registration and Deletion Procedure"><br>SM-DS Event Registration and Deletion Procedure</p>
+<p><strong>Starting Condition:</strong><br>a. The SM-DP+ has an Event Registration action waiting for a target eUICC identified by the EID.  </p>
+<h4>Procedure:</h4>
+<ol>
+<li>The SM-DP+ sets up a secure connection to an Alternative/Root SM-DS server as per configured by Profile Owner.</li>
+<li>After the connection is set up the SM-DP+ sends a notification the the alternative SM-DS about Event Registration action.</li>
+<li>The SM-DS registers the event as per the details sent by SM-DP+.</li>
+<li>SM-DS sends a confirmation to requesting SM-DP+.</li>
+<li>(Only needed if an Alternative SM-DS was used in Step 2) The Alternative SM-DS sets up a secure connection to the Root SM-DS.</li>
+<li>The event is forwarded by Alternative SM-DS to the Root SM-DS as recorded.</li>
+<li>The Root SM-DS registers the event as received.</li>
+<li>Root SM-DS confirms the Event Registration to Alternative SM-DS.</li>
+</ol>
+<h3>Event Deletion Procedure:</h3>
+<p><strong>Starting Condition</strong><br>a. The SM-DP+ has an Event Deletion action waiting for a target eUICC identified by the EID.</p>
+<h4>Procedure:</h4>
+<ol>
+<li>The SM-DP+ sets up a secure connection to an Alternative/Root SM-DS server as per configured by Profile Owner.</li>
+<li>After the connection is set up the SM-DP+ sends a notification the the alternative SM-DS about Event Deletion action.</li>
+<li>The SM-DS deletes the event as per the details sent by SM-DP+.</li>
+<li>SM-DS sends a confirmation to requesting SM-DP+.</li>
+<li>(Only needed if an Alternative SM-DS was used in Step 2) The Alternative SM-DS sets up a secure connection to the Root SM-DS.</li>
+<li>The Alternative SM-DS notifies Root SM-DS that an Event Record was deleted for the given EID.</li>
+<li>The Root SM-DS deletes the Event Record.</li>
+<li>Root SM-DS confirms the Event Deletion to Alternative SM-DS.</li>
+</ol>
+<h2>Discovery Request Procedure</h2>
+<p>The procedure for a deployment with an Alternative SM-DS and the Root SM-DS (cascade mode).
+<img src="../assets/images/SM-DS_event_discovery.png" alt="SM-DS Event Discovery" title="SM-DS Event Registration Procedure"><br>SM-DS Event Registration Procedure</p>
+<h3>Procedure:</h3>
+<ol>
+<li>The LDS requests eUICC to generate authentication information in order to initiate a Root SM-DS discovery request.</li>
+<li>The eUICC, using it’s private key and other credentials generates the authentication information requested by LDS, which contains (at least) the eUICC-Certificate signed by the eUICC.</li>
+<li>Authentication information is sent from eUICC to the LDS along with the Root SM-DS address.</li>
+<li>LDS establishes a secure connection to the Root SM-DS address provided.</li>
+<li>LDS requests the Root SM-DS for retrieval of pending Event Records for target eUICC.</li>
+<li>The Root SM-DS verifies eUICC authentication information received from LDS.</li>
+<li>IF eUICC authentication information checks out and pending Event Records are found, the Root SM-DS responds with:<ol>
+<li>The SM-DP+ address where the Event action is pending
+ or (in case of an Alternative SM-DS)</li>
+<li>These actions follow:<ol>
+<li>Alternative SM-DS address where Event Records are registered.</li>
+<li>LDS establishes a secure connection with Alternative SM-DS address provided.</li>
+<li>Alternative SM-DS verifies eUICC authentication information received</li>
+<li>If eUICC is authentic and there are pending Event Records, Alternative SM-DS responds back with SM-DP+ address where the actions are pending.</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>LPA establishes a secure connection to SM-DP+ address provided and the pending action can be executed.</li>
+</ol>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Profile Assistant (LPA) Requirements - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>Local Profile Assistant (LPA) Requirements</h1>
+<table>
+<thead>
+<tr>
+<th>Requirement Number</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LPA1</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA2</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA3</td>
+<td>Security between the LUI and the associated display or input applications on the Device SHALL be provided according to current industry best practices.</td>
+</tr>
+<tr>
+<td>LPA4</td>
+<td>Access to the LUI SHALL be protected according to current industry best practices.</td>
+</tr>
+<tr>
+<td>LPA5</td>
+<td>All Local Profile Management Operations SHALL require User Intent except where otherwise noted in this specification.</td>
+</tr>
+<tr>
+<td>LPA6</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA7</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA8</td>
+<td>The LPA SHALL protect Profile Metadata from unauthorised access.</td>
+</tr>
+<tr>
+<td>LPA9</td>
+<td>The Local Profile Management Operation, ‘enable’ SHALL be supported. This operation SHALL allow the End User to select the Profile to be enabled.</td>
+</tr>
+<tr>
+<td>LPA10</td>
+<td>The Local Profile Management Operation, ‘disable’ SHALL be supported.</td>
+</tr>
+<tr>
+<td>LPA11</td>
+<td>The Local Profile Management Operation, ‘delete’ SHALL be supported. This operation SHALL allow the End User to delete a Disabled Profile from the eUICC. The End User SHALL acknowledge the message of consequences for the deletion of the Profile. Strong Confirmation SHALL be enforced.</td>
+</tr>
+<tr>
+<td>LPA12</td>
+<td>The Local Profile Management Operation ‘query’ SHALL be supported. This operation SHALL allow the End User to view the list of installed Operational Profiles on the eUICC and relevant associated information through the Profile Metadata.</td>
+</tr>
+<tr>
+<td>LPA13</td>
+<td>The Local Profile Management Operation, ‘edit default SM-DP+ address’ SHOULD be supported. When supported, this operation SHALL allow the End User to edit a default SM-DP+ address. Simple confirmation SHALL be enforced. If the LPA does not support &#39;edit default SM-DP+ address&#39;, alternative vendor-specific methods to edit a default SM-DP+ address SHALL be provided to the End User.</td>
+</tr>
+<tr>
+<td>LPA14</td>
+<td>The Local Profile Management Operation ‘eUICC Memory Reset’ SHALL be supported. This operation SHALL execute the eUICC Memory Reset. The End User SHALL acknowledge the message of consequences of ‘eUICC Memory Reset’. Strong Confirmation SHALL be enforced.</td>
+</tr>
+<tr>
+<td>LPA15</td>
+<td>The Local Profile Management Operation ‘eUICC Test Memory Reset’ SHALL execute the eUICC Test Memory Reset. Simple Confirmation SHALL be enforced.</td>
+</tr>
+<tr>
+<td>LPA16</td>
+<td>The Local Profile Management Operation ‘set/edit nickname’ SHOULD be supported. When supported, this operation SHALL allow the End User to add or modify a nickname for the selected Profile. The operation SHALL NOT modify the Mobile Service Provider name. If the LPA does not support ‘set/edit nickname’, alternative vendor-specific methods to distinguish Profiles on the LUI SHOULD be provided by the LPA.</td>
+</tr>
+<tr>
+<td>LPA16a</td>
+<td>The Local Profile Management Operation ‘add Profile via Default SM-DP+’ SHALL be supported and available to the End User if a Default SM-DP+ is populated. This operation SHALL allow the LPA to download and install a new Profile to the eUICC using the Default SM-DP+ address(es) configured on the eUICC or the Device.<br>Simple Confirmation SHALL be enforced.<br>Note: The presentation of Profile management operations to the End User on the LUI is OEM specific. For example two Profile management operations could be combined within one menu item.</td>
+</tr>
+<tr>
+<td>LPA17</td>
+<td>The Local Profile Management Operation ‘add Profile’ SHALL be supported. This operation SHALL allow the LPA to download and install a new Profile to the eUICC.At least these mechanisms SHALL be supported by the LPA depending on the type of Device where technically capable:<ul><li>Profile download from default SM-DP+</li><li>Profile download via SM-DS service discovery</li><li>Profile download with Activation Code</li></ul>Simple Confirmation SHALL be enforced.</td>
+</tr>
+<tr>
+<td>LPA17a</td>
+<td>An LPA with an LDS SHALL support the Local Profile Management Operation ‘add Profile via SM-DS’ and make it available to the End User. <br>Note: The presentation of Profile management operations to the End User on the LUI is OEM specific. For example, two Profile management operations could be combined within one menu item.</td>
+</tr>
+<tr>
+<td>LPA17b</td>
+<td>Operation in LPA17 SHALL allow the LPA to download and install a new Profile to the eUICC by contacting a Root SM-DS fetched by the LPA to retrieve pending events.<br>Simple Confirmation SHALL be enforced.</td>
+</tr>
+<tr>
+<td>LPA17c</td>
+<td>The Local Profile Management Operation ‘add Profile via Activation Code’ SHALL be supported and available to the End User. This operation SHALL allow the LPA to download and install a new Profile to the eUICC with the use of an Activation Code.<br>Simple Confirmation SHALL be enforced.<br>Note: The presentation of Profile management operations to the End User on the LUI is OEM specific. For example, two Profile management operations could be combined within one menu item.</td>
+</tr>
+<tr>
+<td>LPA17d</td>
+<td>If RPM is supported by the LPA and the eUICC: the Local Profile Management Operation ’update Profile’ SHOULD be supported and available to the End User. This operation SHALL trigger Event retrieval(s) from the Polling Address (Managing SM-DP+/SM-DS address) stored in the selected Profile to retrieve RPM operations for this specific Profile.<br>Note: The presentation of Profile management operations to the End User on the LUI is OEM specific. For example, two Profile management operations could be combined within one menu item.</td>
+</tr>
+<tr>
+<td>LPA18</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA19</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA20</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA21</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA22</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA23</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA24</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA25</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA26</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA27</td>
+<td>When enforced, any Confirmation Request SHALL allow the End User to cancel the Local Profile Management Operation.</td>
+</tr>
+<tr>
+<td>LPA28</td>
+<td>It SHALL be possible to expose the LUI of a Companion Device allowing input from an End User interface on the Primary Device.</td>
+</tr>
+<tr>
+<td>LPA29</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA30</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA31</td>
+<td>A point-to-point secure link initiated by the End User and offering confidentiality and integrity SHALL be established between the Companion and Primary Device for any input executed from the Primary Device.</td>
+</tr>
+<tr>
+<td>LPA32</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA33</td>
+<td>The Device Manufacturer of the Companion Device SHALL implement a secure measure to ensure integrity and eligibility of any application accessing the LUI.</td>
+</tr>
+<tr>
+<td>LPA34</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA35</td>
+<td>The LPA SHALL be able to utilise any on-Device and existing connection to the internet, such as Wi-Fi or Wi-Fi direct, in order to reach out to the SM-DP+. Over such connection, ES8+ and ES9+ interfaces can be established.</td>
+</tr>
+<tr>
+<td>LPA36</td>
+<td>The LPA SHALL be able to utilise any internet connection offered by another Device, via other connectivity mechanisms such as cabled tethering, locally shared Wi-Fi connections or Bluetooth in order to reach out to the SM-DP+. Over such connection, ES8+, and ES9+ interfaces can be established.</td>
+</tr>
+<tr>
+<td>LPA37</td>
+<td>The LPA SHALL be able to determine if connectivity to the SM-DP+ is available by any means.</td>
+</tr>
+<tr>
+<td>LPA38</td>
+<td>The LPA SHALL be able to notify the End User that there is no connection to the internet and or no connection to the SM-DP+ in order to allow the End User to enable or troubleshoot required connectivity.</td>
+</tr>
+<tr>
+<td>LPA39</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA40</td>
+<td>There SHALL be at most one active LPA per eUICC.</td>
+</tr>
+<tr>
+<td>LPA41</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA42</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA43</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA44</td>
+<td>The LPA SHALL be able to read the Profile Policy Rules.</td>
+</tr>
+<tr>
+<td>LPA45</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA46</td>
+<td>Prior to downloading a new Profile, the LPA SHALL check the condition for whether the Enabled Profile, if any, has enabled POL RULE1. If this is the case, a dedicated message SHALL be displayed identifying the consequences to the End User. Examples of information that may be displayed would be:<ul><li>Enabling of the new Profile will not be possible because the currently Enabled Profile cannot be disabled.&lt;\li&gt;<li>The Profile name of the Enabled Profile.</li><li>For more information, the End User should contact the Profile Owner of this Profile.</li></ul>With displaying this message, the End User SHALL be able to decide on whether to continue the download or to cancel the operation. This dialogue MAY be combined with the regular User Intent for confirming a Profile download.</td>
+</tr>
+<tr>
+<td>LPA47</td>
+<td>The communication between the End User interface of the Primary Device and the LUI of the Companion Device SHALL be protected (confidentiality, integrity and authentication).</td>
+</tr>
+<tr>
+<td>LPA48</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA49</td>
+<td>Confirmation Requests for consecutive Local Profile Management Operations MAY be achieved in one step as long as the different actions of the separate operations are clearly explained and offered to the End User. For instance, upon installation of a new Profile, the LPA MAY propose ‘add Profile’ and ‘enable’ into one single step with a single confirmation only (e.g. “Do you want to install Profile ‘ProfileName’ on your Device and enable it? Yes / No / Install only”)</td>
+</tr>
+<tr>
+<td>LPA50</td>
+<td>When consecutive operations are achieved in one single step (LPA49), the highest level of confirmation SHALL be applied - i.e. in the case of two operations having respectively Strong and Simple Confirmation Requests, the single step SHALL use the Strong Confirmation Request.</td>
+</tr>
+<tr>
+<td>LPA51</td>
+<td>The Local Profile Management Operations ‘enable’ (LPA9), ‘disable’ (LPA10), and ‘delete’ (LPA11) SHALL be able to trigger a Notification to the Notification Receivers of the respective Profile being managed to indicate that this operation was actioned. These Notifications are sent on a best effort basis and SHALL NOT impact otherwise the operation.</td>
+</tr>
+<tr>
+<td>LPA52</td>
+<td>The LPA SHALL provide a Trusted Link from the End User to the eUICC through the LUI.</td>
+</tr>
+<tr>
+<td>LPA53</td>
+<td>The End User SHOULD be able to configure the LPA such that the automatic Event Record retrieval from the SM-DS is disabled.</td>
+</tr>
+<tr>
+<td>LPA54</td>
+<td>The LPA SHALL be able to read any SM-DS and SM-DP+ addresses configured in the eUICC.</td>
+</tr>
+<tr>
+<td>LPA55</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA56</td>
+<td>LPA Integrity SHALL be ensured using the best practice methods on the targeted platform. See Annex G.</td>
+</tr>
+<tr>
+<td>LPA57</td>
+<td>The polling mechanism in the LPA SHALL have two types of triggers; those that are event based, and those that are End User initiated.</td>
+</tr>
+<tr>
+<td>LPA58</td>
+<td>Event based triggers for polling SHOULD include Device power-up when no Operational Profile is installed; in addition other triggers MAY be provided. Event based triggers MAY be disabled by the End User.</td>
+</tr>
+<tr>
+<td>LPA59</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA60</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA61</td>
+<td>Error/retry handling of the LPA polling mechanism SHOULD be implemented e.g. advise the End User to retry or automatically retry as appropriate. The corresponding confirmation needs to be enforced in the retry cases.</td>
+</tr>
+<tr>
+<td>LPA62</td>
+<td>As part of the initial Device setup, if no Operational Profile is already installed, means SHALL be provided to the End User to retrieve pending Profiles. This includes means such as checking for pending Profiles from Default SM-DP(s)+ if configured, pending profiles registered to Root/Alternative SM-DS(s), and/or using Activation Codes provided by the Mobile Service Provider.<br>Simple Confirmation is required.<br>Note: This is implementation dependent and retrieval does not need to happen exactly during the initial Device setup if the End User, as an example, is informed on how to retrieve these Profiles after the setup.</td>
+</tr>
+<tr>
+<td>LPA63</td>
+<td>The End User SHALL always be able to manually request the retrieval of any waiting Event Record via the LPA if there are no default SM-DP+ addresses.Note: This may be achieved through the combination with existing operations – e.g. pressing “add Profile” would contact the server to retrieve an Event.</td>
+</tr>
+<tr>
+<td>LPA64</td>
+<td>The Mobile Service Provider name SHALL be given in the signalling information from the SM-DP+ to the LPA when initiating the download of a Profile and shown to the End User before the Profile is downloaded.Simple Confirmation SHALL be enforced.</td>
+</tr>
+<tr>
+<td>LPA65</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA66</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA67</td>
+<td>If the SM-DP+ stops the Profile download procedure, the LPA SHALL notify the End User.</td>
+</tr>
+<tr>
+<td>LPA68</td>
+<td>[Void]</td>
+</tr>
+<tr>
+<td>LPA69</td>
+<td>As part of the process of downloading a new Profile, the LPA SHOULD offer the choice to the End User to enable or not enable the new Profile.</td>
+</tr>
+<tr>
+<td>LPA70</td>
+<td>The LUI SHOULD provide a local configuration option that allows the End User to turn on/off RPM operations.</td>
+</tr>
+<tr>
+<td>LPA71</td>
+<td>The LPA MAY provide a means by which the eUICC can request the LPA to check for Events or pending RSP operations as described by EUICC55 and EUICC56.</td>
+</tr>
+<tr>
+<td>LPA72</td>
+<td>An LPA with an LDS SHALL retrieve one or more Root SM-DS addresses, either stored on the eUICC or stored within the Device.</td>
+</tr>
+<tr>
+<td>LPA73</td>
+<td>It SHALL NOT be required for the LPA to maintain state for any transactions from the SM-DS(s) except the cascade Event Retrieval(s).</td>
+</tr>
+</tbody></table>
+
+  </div>
+</body>
+</html>

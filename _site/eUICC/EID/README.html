@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EID Definition and Assignment Process - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>EID Definition and Assignment Process</h1>
+<h2>Introduction to EID</h2>
+<p>The eUICC Identifier (EID) is an unique global serial number for eUICCs. The EID is not related to services and subscriptions. Initially the format for EID was inherited from the Integrated Circuit Card Identifier (ICCID) format where certain fields of the ICCID were embedded in the EID structure.</p>
+<p>The ICCID is defined by <a href="https://www.itu.int/rec/T-REC-E.118-200605-I/en">ITU-T E.118</a> as a Primary Account Number (PAN) and within ICCID there is an Issuer Identifier Number (IIN). However, the EID is not a PAN, as it is not meant for charging services. National authorities issue IINs/ICCIDs under various rules, leading to challenges for manufacturers, including difficulties in obtaining EIDs in certain cases.</p>
+<h2>eUICC Numbering System</h2>
+<p>The length of EID is fixed at 32 digits. The composition for a compliant EID is given below</p>
+<p><img src="./../../assets/images/EID_Structure.png" alt="EID Structure" title="EID Structure"><br>EID Structure</p>
+<p>Breaking down each component of EID Structure</p>
+<ul>
+<li>The EUM Identity Number (EIN) → N digits (variable length)<ul>
+<li>The EIN is composed of one or more concatenated EID Range Holder Identifiers (ERHIx), with the final ERHI assigned to an EUM</li>
+<li>Each ERHI is allocated by an EIN Assignment Authority (EAA) to either an EUM or another EAA</li>
+<li>The EAA ensures that the ERHIs it assigns are unique</li>
+<li>ERHIs that are assigned do not need to have a uniform length</li>
+<li>The EAA decides how many digits the assigned ERHIs will contain. For example, if ERHI 11 is assigned to entity A, ERHIs 110 to 119 or any other number starting with 11 can no longer be assigned, but ERHIs 120 to 129 can be allocated to entities B through K</li>
+<li>The GSMA acts as first level EAA</li>
+<li>GSMA will assign ERHI1s to<ul>
+<li>EUMs</li>
+<li>National Authorities</li>
+<li>Device Manufacturers</li>
+<li>Group of Device Manufacturers</li>
+</ul>
+</li>
+<li>Examples on chain of ERHIs:<ul>
+<li>The GSMA assigns ERHI1 to an EAA, the EAA assigns ERHI2 values to Device Manufacturers (identified by their GSMA-assigned ERHI1 value), and the Device Manufacturer assigns ERHI3 to an EUM (identified by the EAA-assigned ERHI2 value).</li>
+<li>The GSMA assigns ERHI1 to a Device Manufacturer, and the Device Manufacturer assigns ERHI2 values to an EUM (identified by its GSMA-assigned ERHI1 value).</li>
+<li>The GSMA assigns ERHI1 to a Group of Device Manufacturers, the Group assigns ERHI2 values to a single Device Manufacturer (identified by its GSMA-assigned ERHI1 value), and the single Device Manufacturer assigns ERHI3 to an EUM (identified by its EAA-assigned ERHI2 value).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>The EUM Specific Identification Number (ESIN) → 30 - N digits (variable length, depends on EIN)<ul>
+<li>ESINs are assigned by EUM</li>
+<li>EUM assures that assigned ESINs are unique</li>
+</ul>
+</li>
+<li>The Check digits → 2 check digits calculated by EUM over all 32 digits<ul>
+<li>Set initial value of check digits as zero</li>
+<li>Using the resulting 32 digit EID (decimal integer), compute modulo 97</li>
+<li>Subtract the resulting modulo value from 98 and use the resulting value as heck digits (if result is only one digit then pad it by prefixing 0 as first check digit)</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>EIDs can be verified using it as a 32 digit decimal integer and performing modulo 97 for it. If the result is 1 then the EID is valid, otherwise the verification fails.</strong></p>
+</blockquote>
+<h2>Criteria for ERHI1 Assignment</h2>
+<p>The following criteria has to be met by an entity to get an ERHI1 assigned to it</p>
+<ul>
+<li>The applicant applying for an ERHI1 SHALL NOT already have an ERHI1 assigned
+to it, except in the justified exceptions</li>
+<li>The applicant SHALL commit to use ERHI1 (within 12 months of release date)</li>
+<li>For Non-National Authorities<ul>
+<li>The applying entity SHALL be an EUM or (Group of) Device Manufacturers
+  AND</li>
+<li>Applicant SHALL be a single corporate entity operating under a specific legislative regulation.</li>
+</ul>
+</li>
+</ul>
+<h3>ERHI1 Assignment Process</h3>
+<p><img src="./../../assets/images/ERHI1_assignment.png" alt="ERHI Level1 Assignment" title="ERHI Level 1 Assignment Process"><br>ERHI Level 1 Assignment</p>
+<p>The Process is defined by GSMA as follows:</p>
+<ol>
+<li>Form Filling</li>
+<li>Submission
+Completed registration forms are sent to <a href="mailto:EISRegistration@gsma.com">EISRegistration@gsma.com</a></li>
+<li>Verification
+GSMA verifies the authenticity of applicant company and the validity of application</li>
+<li>Assignment/Rejection
+On the basis of Verification result in Step 3, GSMA assigns the ERHI1</li>
+<li>GSMA Confirmation</li>
+</ol>
+<h3>ERHI1 Cancellation Process</h3>
+<p><img src="./../../assets/images/ERHI1_cancellation.png" alt="ERHI1 Cancellation" title="ERHI1 Cancellation Process"><br>ERHI1 Cancellation</p>
+<p>In addition to the EIN Assignment Process, an ERHI1 that is no longer used by a company
+may be cancelled by the EIN Assignment Authority. The process for this as defined by GSMA is</p>
+<ol>
+<li>Form Filling</li>
+<li>Submission
+Completed cancellation forms are sent to <a href="mailto:EISRegistration@gsma.com">EISRegistration@gsma.com</a></li>
+<li>Verification Process</li>
+<li>GSMA Confirmation</li>
+</ol>
+<hr>
+<h2>References</h2>
+<ul>
+<li><a href="./References/Abbreviations.html">Abbreviations</a></li>
+<li><a href="./References/Definitions.html">Definitions</a></li>
+<li><a href="./References/Principles.html">EID Principles</a></li>
+<li><a href="./References/Requirements.html">EID Requirements</a></li>
+<li><a href="https://www.itu.int/rec/T-REC-E.118-200605-I/en">ITU-T E.118</a></li>
+<li><a href="https://www.iso.org/standard/70484.html">ISO/IEC 7812-1</a></li>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/esim/wp-content/uploads/2024/03/SGP.29-v1.1.pdf">GSMA SGP.29 - EID Definition</a></li>
+</ul>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SM-DS Requirements - OpenRSP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+    nav {
+      background: #1a1a2e;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+    nav a:first-child {
+      font-weight: bold;
+      color: #fff;
+      margin-right: 1rem;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .content {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
+    h4 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    h5 { font-size: 1rem; margin: 1rem 0 0.5rem; font-style: italic; }
+    p { margin: 0.75rem 0; }
+    a { color: #2563eb; }
+    a:hover { text-decoration: underline; }
+    blockquote {
+      border-left: 4px solid #2563eb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      background: #f0f4ff;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p { margin: 0.4rem 0; }
+    code {
+      background: #f1f3f5;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    img { max-width: 100%; height: auto; margin: 1rem 0; border-radius: 4px; }
+    ul, ol { margin: 0.75rem 0; padding-left: 2rem; }
+    li { margin: 0.3rem 0; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f1f3f5; font-weight: 600; }
+    hr { border: none; border-top: 1px solid #e9ecef; margin: 2rem 0; }
+    .markdown-alert {
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      border-left: 4px solid #2563eb;
+      background: #f0f4ff;
+    }
+    @media (max-width: 768px) {
+      .content { margin: 1rem; padding: 1rem; }
+      nav { padding: 0.75rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+  <a href="/index.html">Home</a>
+  <a href="/CI/Readme.html">Certificate Issuer</a>
+  <a href="/eUICC/Readme.html">eUICC</a>
+  <a href="/LPA/Readme.html">LPA</a>
+  <a href="/SM-DP+/Readme.html">SM-DP+</a>
+  <a href="/SM-DS/Readme.html">SM-DS</a>
+  <a href="/Interfaces/Readme.html">Interfaces</a>
+  <a href="/Principles/Readme.html">Principles</a>
+  <a href="/Profile%20Package/README.html">Profile Package</a>
+  <a href="/Profile%20Policy/Readme.html">Profile Policy</a>
+</nav>
+  <div class="content">
+    <h1>SM-DS Requirements</h1>
+<h2>SMDS1</h2>
+<p>The SM-DS SHALL enable an LDS to discover its own Event Records registered by SM-DP+(s) or by Alternative SM-DS(s).</p>
+<h2>SMDS2</h2>
+<p><strong>[Void]</strong></p>
+<h2>SMDS3</h2>
+<p>All Discovery Requests and Event Registrations SHALL be processed by any Root SM-DS in a non-discriminatory manner.</p>
+<h2>SMDS4</h2>
+<p>The SM-DS SHALL accept Event Registrations from:</p>
+<ul>
+<li>any authorised and authenticated SM-DP+(s) having a valid Certificate.</li>
+<li>any authorised and authenticated SM-DS(s) having a valid Certificate.</li>
+</ul>
+<h2>SMDS5</h2>
+<p>The SM-DS SHALL only accept Discovery Requests authenticated by the eUICC via the corresponding LDS.</p>
+<h2>SMDS6</h2>
+<p>The SM-DS and the SM-DP+ as well as connected SM-DSs SHALL be mutually authenticated.</p>
+<h2>SMDS7</h2>
+<p>The SM-DS SHALL NOT have visibility of any data that may be used to compromise the End User’s privacy.</p>
+<h2>SMDS8</h2>
+<p>The SM-DS SHALL support multiple concurrent Event Registrations per eUICC and SHALL present to the LDS all currently valid Event Records in the same order as they were received by the SM-DS (first in, first out).</p>
+<h3>SMDS8a</h3>
+<p>As per SMDS8, the valid Event Records SHALL be filtered by the RSP operation type provided by the LDS (if any).</p>
+<h2>SMDS9</h2>
+<p>The SM-DS SHOULD protect itself to avoid becoming a point of injection for DoS or spam attacks.</p>
+<h2>SMDS10</h2>
+<p>Subscriber Specific data and Profile related contents SHALL NOT be stored within the SM-DS.</p>
+<h2>SMDS11</h2>
+<p>The SM-DS SHALL NOT allow the harvesting of any information such as Mobile Service Provider, Operator, EIDs, Device Manufacturers, Devices, etc.</p>
+<h2>SMDS12</h2>
+<p>The SM-DS SHALL only return to the LDS the Event Records related to the served eUICC.</p>
+<h2>SMDS13</h2>
+<p>The SM-DS SHALL NOT have any contact with the Profile Packages, e.g., SHALL NOT store or process any Profile Package, or RPM commands.</p>
+<h2>SMDS14</h2>
+<p>The SM-DS SHALL provide the same data regardless of the status of the Device that queries it (i.e., consistent in time and in geographic location).</p>
+<h2>SMDS15</h2>
+<p>The SM-DS SHOULD NOT significantly impact the end-to-end provisioning time.</p>
+<h2>SMDS16</h2>
+<p>The SM-DS SHALL provide defence against Denial of Service attacks.</p>
+<h2>SMDS17</h2>
+<p>All communications to, from, and between entities of the SM-DS SHALL be encrypted and integrity protected.</p>
+<h2>SMDS18</h2>
+<p>The SM-DP+ SHALL be able to delete any of its own Event Records registered on the SM-DS.</p>
+<h2>SMDS19</h2>
+<p>An Alternative SM-DS SHALL be able to delete any of its own Event Records registered on the Root SM-DS (in response to an SM-DP+ delete operation defined in SMDS18).</p>
+<h2>SMDS20</h2>
+<p>An Alternative SM-DS SHALL propagate the Event Record to the Root SM-DS if requested by the SM-DP+.</p>
+<h2>SMDS21</h2>
+<p>If there are multiple Event Records registered on the SM-DS for one eUICC, these SHALL all be sent as a single response unless the discovery operation requests a specific event to be returned, in which case only that Event SHALL be sent.</p>
+<h2>SMDS22</h2>
+<p>An SM-DP+ SHALL be able to send an Event Record to an LDS either by a Root SM-DS or via any Alternative SM-DS selected by the SM-DP+. If an Alternative SM-DS is selected, the Event Record to the LDS SHALL come from this Alternative SM-DS.</p>
+<h2>SMDS23</h2>
+<p><strong>[Void]</strong></p>
+<h2>SMDS24</h2>
+<p>A Root SM-DS SHALL be managed by the GSMA. This Root SM-DS MAY be used as a default Root SM-DS.</p>
+<h2>SMDS25</h2>
+<p><strong>(FFS) [Void]</strong></p>
+<h2>SMDS26</h2>
+<p><strong>(FFS) [Void]</strong></p>
+<h2>SMDS27</h2>
+<p><strong>(FFS) [Void]</strong></p>
+<h2>SMDS28</h2>
+<p><strong>(FFS) [Void]</strong></p>
+<h2>SMDS29</h2>
+<p><strong>(FFS) [Void]</strong></p>
+<h2>SMDS30</h2>
+<p><strong>(FFS) [Void]</strong></p>
+<h2>SMDS31</h2>
+<p><strong>(FFS) [Void]</strong></p>
+<h2>SMDS32</h2>
+<p>The SM-DS MAY support the Event Checking procedure. If the Event Checking procedure is supported by the SM-DS, SMDS33 SHALL apply.</p>
+<h2>SMDS33</h2>
+<p>Upon the request from an LDS for Event Checking, the SM-DS SHALL provide the information to the LDS whether it has any Event registered for the corresponding eUICC.</p>
+<h2>SMDS34</h2>
+<p>The SM-DS MAY support none, one, or multiple kinds of Push Services available in the industry. If a Push Service is supported by the SM-DS, SMDS35 and SMDS36 SHALL apply.</p>
+<h2>SMDS35</h2>
+<p>If requested by the LDS as per LDS8, the SM-DS SHALL return the indication whether it accepts or rejects the request.</p>
+<h2>SMDS36</h2>
+<p>If accepted by the SM-DS as per SMDS35, the SM-DS SHALL notify the LDS about the Event Registration using the Push Service, whenever an Event is newly registered for the eUICC.</p>
+
+  </div>
+</body>
+</html>
